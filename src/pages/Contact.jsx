@@ -12,10 +12,10 @@ export default function Contact() {
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-light mb-2">
             Get In Touch
           </p>
-          <h1 className="font-display text-3xl sm:text-5xl font-semibold text-choc-cream mb-2">
+          <h1 className="font-display text-[32px] sm:text-[44px] font-semibold text-choc-cream mb-2">
             Contact Us
           </h1>
-          <p className="text-sm text-choc-cream/80 max-w-2xl mx-auto">
+          <p className="text-[15px] sm:text-[17px] text-choc-cream/85 max-w-2xl mx-auto">
             Feel free to get in touch with us for custom cakes, bulk chocolate gifting, or delivery enquiries.
           </p>
         </div>
@@ -41,7 +41,7 @@ export default function Contact() {
                   <strong className="block text-xs uppercase tracking-wider text-choc-gold-dark mb-1">
                     Meet Us In Office
                   </strong>
-                  <p className="text-sm text-choc-muted">
+                  <p className="text-[15px] sm:text-[16px] text-choc-muted">
                     {siteConfig.addressLine1}<br />
                     {siteConfig.addressLine2}
                   </p>
@@ -54,7 +54,7 @@ export default function Contact() {
                   <strong className="block text-xs uppercase tracking-wider text-choc-gold-dark mb-1">
                     Contact No &amp; WhatsApp
                   </strong>
-                  <a href={siteConfig.phoneHref} className="text-sm font-semibold text-choc-dark hover:underline">
+                  <a href={siteConfig.phoneHref} className="text-[15px] sm:text-[16px] font-semibold text-choc-dark hover:underline">
                     {siteConfig.phoneDisplay}
                   </a>
                 </div>
@@ -66,10 +66,10 @@ export default function Contact() {
                   <strong className="block text-xs uppercase tracking-wider text-choc-gold-dark mb-1">
                     Our Email Address
                   </strong>
-                  <a href={`mailto:${siteConfig.emailPrimary}`} className="block text-sm text-choc-dark hover:underline">
+                  <a href={`mailto:${siteConfig.emailPrimary}`} className="block text-[15px] sm:text-[16px] text-choc-dark hover:underline break-all">
                     {siteConfig.emailPrimary}
                   </a>
-                  <a href={`mailto:${siteConfig.emailSecondary}`} className="block text-sm text-choc-dark hover:underline">
+                  <a href={`mailto:${siteConfig.emailSecondary}`} className="block text-[15px] sm:text-[16px] text-choc-dark hover:underline break-all">
                     {siteConfig.emailSecondary}
                   </a>
                 </div>

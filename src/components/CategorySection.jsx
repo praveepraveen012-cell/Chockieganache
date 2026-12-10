@@ -11,10 +11,10 @@ export default function CategorySection() {
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-dark mb-2">
             Curated Collections
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-choc-dark mb-3">
+          <h2 className="font-display text-[28px] sm:text-[36px] font-semibold text-choc-dark mb-3">
             Shop by Category
           </h2>
-          <p className="text-sm text-choc-muted">
+          <p className="text-[15px] sm:text-[17px] text-choc-muted">
             Explore our four signature worlds—celebration cakes, homemade chocolates, fudgy brownies, and rich chocolate fudges.
           </p>
         </div>

@@ -72,10 +72,10 @@ export default function ProductDetails() {
               <span className="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-dark mb-2">
                 {product.categoryLabel}
               </span>
-              <h1 className="font-display text-3xl sm:text-4xl font-semibold text-choc-dark mb-4">
+              <h1 className="font-display text-[30px] sm:text-[42px] font-semibold text-choc-dark mb-4 leading-tight">
                 {product.name}
               </h1>
-              <p className="text-sm sm:text-base text-choc-muted leading-relaxed mb-6">
+              <p className="text-[16px] sm:text-[17px] text-choc-muted leading-relaxed mb-6">
                 {product.description}
               </p>
 
@@ -148,7 +148,7 @@ export default function ProductDetails() {
                 </a>
               </div>
 
-              <div className="border-t border-choc-rich/15 pt-5 space-y-2 text-xs text-choc-muted">
+              <div className="border-t border-choc-rich/15 pt-5 space-y-2.5 text-[15px] text-choc-muted">
                 <p><strong className="text-choc-dark">Freshly Crafted:</strong> Made in small batches in Bangalore with prior care.</p>
                 <p><strong className="text-choc-dark">Delivery:</strong> Same-day delivery in Bangalore (orders before 12 PM) &amp; pan-India standard shipping (3–5 business days).</p>
                 <p><strong className="text-choc-dark">Pricing &amp; Customisation:</strong> Confirmed directly via WhatsApp based on your selected pack or weight.</p>

@@ -5,33 +5,33 @@ import { assetUrl } from '../utils/assetUrl';
 
 export default function Footer() {
   return (
-    <footer className="bg-choc-dark text-choc-cream/85 pt-14 pb-8 border-t border-choc-gold/30">
+    <footer className="bg-choc-dark text-choc-cream/90 pt-14 pb-20 md:pb-8 border-t border-choc-gold/30">
       <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-choc-cream/15">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-10 border-b border-choc-cream/15">
           <div>
             <Link to="/" className="flex items-center gap-3 mb-4">
               <img
                 src={assetUrl('/logo/logo.jpg')}
                 alt="Chockie Ganache Logo"
-                className="w-11 h-11 rounded-full object-cover border border-choc-gold"
+                className="w-12 h-12 rounded-full object-cover border border-choc-gold"
               />
               <div>
                 <div className="font-display text-lg font-bold text-choc-cream">
                   {siteConfig.brandName}
                 </div>
-                <div className="text-[10px] tracking-[0.16em] uppercase text-choc-gold-light">
+                <div className="text-[11px] tracking-[0.14em] uppercase text-choc-gold-light">
                   Homemade Chocolates &amp; Cakes
                 </div>
               </div>
             </Link>
-            <p className="text-sm text-choc-cream/75 leading-relaxed">
+            <p className="text-[15px] text-choc-cream/80 leading-relaxed">
               Crafting homemade chocolates, celebration cakes, fudges, and brownies in Bangalore since {siteConfig.establishedYear} with ethically sourced ingredients and care.
             </p>
           </div>
 
           <div>
-            <h3 className="font-display text-base font-semibold text-choc-gold-light mb-4">Quick Links</h3>
-            <ul className="space-y-2.5 text-sm">
+            <h3 className="font-display text-[18px] sm:text-[19px] font-semibold text-choc-gold-light mb-4">Quick Links</h3>
+            <ul className="space-y-2.5 text-[15px]">
               <li><Link to="/" className="hover:text-choc-gold-light transition-colors">Home</Link></li>
               <li><Link to="/about" className="hover:text-choc-gold-light transition-colors">About Us</Link></li>
               <li><Link to="/shop" className="hover:text-choc-gold-light transition-colors">Our Products</Link></li>
@@ -41,8 +41,8 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-display text-base font-semibold text-choc-gold-light mb-4">Collections</h3>
-            <ul className="space-y-2.5 text-sm">
+            <h3 className="font-display text-[18px] sm:text-[19px] font-semibold text-choc-gold-light mb-4">Collections</h3>
+            <ul className="space-y-2.5 text-[15px]">
               <li><Link to="/cakes" className="hover:text-choc-gold-light transition-colors">Signature Cakes</Link></li>
               <li><Link to="/chocolates" className="hover:text-choc-gold-light transition-colors">Artisanal Chocolates</Link></li>
               <li><Link to="/brownies" className="hover:text-choc-gold-light transition-colors">Roasted Nut Brownies</Link></li>
@@ -51,34 +51,35 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-display text-base font-semibold text-choc-gold-light mb-4">Visit &amp; Contact</h3>
-            <p className="text-sm text-choc-cream/80 mb-2">
+            <h3 className="font-display text-[18px] sm:text-[19px] font-semibold text-choc-gold-light mb-4">Visit &amp; Contact</h3>
+            <p className="text-[15px] text-choc-cream/85 mb-2.5 leading-relaxed">
               {siteConfig.addressLine1}<br />
               {siteConfig.addressLine2}
             </p>
-            <p className="text-sm mb-2">
+            <p className="text-[15px] mb-2.5">
               Phone / WhatsApp:{' '}
               <a href={siteConfig.phoneHref} className="text-choc-gold-light hover:underline">
                 {siteConfig.phoneDisplay}
               </a>
             </p>
-            <p className="text-sm space-y-1">
-              <a href={`mailto:${siteConfig.emailPrimary}`} className="block hover:text-choc-gold-light">
+            <p className="text-[15px] space-y-1">
+              <a href={`mailto:${siteConfig.emailPrimary}`} className="block hover:text-choc-gold-light break-all">
                 {siteConfig.emailPrimary}
               </a>
-              <a href={`mailto:${siteConfig.emailSecondary}`} className="block hover:text-choc-gold-light">
+              <a href={`mailto:${siteConfig.emailSecondary}`} className="block hover:text-choc-gold-light break-all">
                 {siteConfig.emailSecondary}
               </a>
             </p>
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-choc-cream/65">
+        {/* Stacked on mobile; aligned left/center with generous right clearance for floating AI icon */}
+        <div className="pt-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-[14px] sm:text-[15px] text-choc-cream/75 md:pr-24">
           <div>
             Copyright &copy; {new Date().getFullYear()} {siteConfig.brandName}. All Rights Reserved.
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-5">
             <Link to="/privacy-policy" className="hover:text-choc-gold-light transition-colors">
               Privacy Policy
             </Link>

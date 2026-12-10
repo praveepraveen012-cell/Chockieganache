@@ -6,7 +6,7 @@ export default defineConfig({
   base: process.env.GITHUB_PAGES === 'true' ? '/Chockieganache/' : '/',
   server: {
     watch: {
-      ignored: ['**/public/videos/**']
+      ignored: ['**/public/videos/**', '**/*.zip']
     }
   },
   build: {

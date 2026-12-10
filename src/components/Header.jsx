@@ -27,7 +27,7 @@ export default function Header() {
   }, []);
 
   const navLinkClass = ({ isActive }) =>
-    `text-[15px] xl:text-base font-medium transition-colors py-1.5 whitespace-nowrap ${
+    `text-[16px] xl:text-[17px] font-medium transition-colors py-1.5 whitespace-nowrap ${
       isActive
         ? 'text-choc-gold-dark font-semibold border-b-2 border-choc-gold'
         : 'text-choc-dark hover:text-choc-gold-dark'
@@ -35,7 +35,7 @@ export default function Header() {
 
   return (
     <>
-      <div className="bg-choc-dark text-choc-cream text-xs tracking-wide py-2 px-4 text-center border-b border-choc-gold/30">
+      <div className="bg-choc-dark text-choc-cream text-xs sm:text-[13px] tracking-wide py-2 px-4 text-center border-b border-choc-gold/30">
         Same-day delivery in Bangalore before 12 PM
         <span className="hidden sm:inline"> &middot; Custom Cakes, Homemade Chocolates, Brownies &amp; Fudges &middot; WhatsApp: <span className="text-choc-gold-light font-medium">{siteConfig.phoneDisplay}</span></span>
       </div>
@@ -45,25 +45,23 @@ export default function Header() {
           scrolled ? 'shadow-md' : ''
         }`}
       >
-        <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4 h-[84px] flex items-center justify-between gap-6">
-          {/* Prominent Logo */}
-          <Link to="/" className="flex items-center gap-3.5 shrink-0" onClick={() => setMobileOpen(false)}>
+        <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4 h-[84px] flex items-center justify-between gap-4 sm:gap-6">
+          <Link to="/" className="flex items-center gap-3 shrink-0 min-w-0" onClick={() => setMobileOpen(false)}>
             <img
               src={assetUrl('/logo/logo.jpg')}
               alt="Chockie Ganache Logo"
-              className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-choc-gold shadow-sm"
+              className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-choc-gold shadow-sm shrink-0"
             />
-            <div className="flex flex-col">
-              <span className="font-display text-xl sm:text-2xl font-bold text-choc-dark leading-tight">
+            <div className="flex flex-col min-w-0">
+              <span className="font-display text-lg sm:text-2xl font-bold text-choc-dark leading-tight truncate">
                 {siteConfig.brandName}
               </span>
-              <span className="text-[11px] tracking-[0.16em] uppercase text-choc-gold-dark">
+              <span className="text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-choc-gold-dark truncate">
                 {siteConfig.tagline}
               </span>
             </div>
           </Link>
 
-          {/* Desktop Navigation — About Us second, no Shop dropdown */}
           <nav className="hidden lg:flex items-center justify-center gap-6 xl:gap-8 flex-1" aria-label="Primary Navigation">
             {NAV_ITEMS.map((item) => (
               <NavLink key={item.to} to={item.to} end={item.end} className={navLinkClass}>
@@ -72,12 +70,11 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* Cart & Mobile Toggle */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={openDrawer}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-choc-dark text-choc-cream text-sm font-semibold tracking-wide uppercase hover:bg-choc-cocoa transition-colors"
+              className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-sm bg-choc-dark text-choc-cream text-[14px] sm:text-[15px] font-semibold tracking-wide uppercase hover:bg-choc-cocoa transition-colors"
               aria-label="Open Shopping Cart"
             >
               <ShoppingBag className="w-4 h-4 text-choc-gold-light" />
@@ -102,7 +99,7 @@ export default function Header() {
         {/* Clean Mobile Menu */}
         <div
           className={`lg:hidden overflow-hidden transition-all duration-300 bg-choc-cream border-t border-choc-rich/15 ${
-            mobileOpen ? 'max-h-[440px] opacity-100' : 'max-h-0 opacity-0 border-t-0'
+            mobileOpen ? 'max-h-[480px] opacity-100' : 'max-h-0 opacity-0 border-t-0'
           }`}
         >
           <div className="w-[94%] mx-auto px-2 py-4 space-y-1">
@@ -111,7 +108,7 @@ export default function Header() {
                 key={item.to}
                 to={item.to}
                 onClick={() => setMobileOpen(false)}
-                className="block py-2.5 px-2 text-[15px] font-medium text-choc-dark hover:bg-choc-ivory rounded-sm transition-colors"
+                className="block py-2.5 px-2 text-[15px] sm:text-[16px] font-medium text-choc-dark hover:bg-choc-ivory rounded-sm transition-colors"
               >
                 {item.label}
               </Link>
@@ -119,7 +116,7 @@ export default function Header() {
             <Link
               to="/cart"
               onClick={() => setMobileOpen(false)}
-              className="block py-2.5 px-2 text-[15px] font-semibold text-choc-gold-dark hover:bg-choc-ivory rounded-sm transition-colors"
+              className="block py-2.5 px-2 text-[15px] sm:text-[16px] font-semibold text-choc-gold-dark hover:bg-choc-ivory rounded-sm transition-colors"
             >
               Cart ({totalCount})
             </Link>
@@ -134,7 +131,7 @@ export default function Header() {
           className="fixed top-24 right-4 z-50 max-w-sm bg-choc-dark text-choc-cream border border-choc-gold/60 rounded-sm shadow-xl px-4 py-3 flex items-center gap-3 transition-all duration-300"
         >
           <CheckCircle2 className="w-5 h-5 text-choc-gold-light shrink-0" />
-          <p className="text-xs leading-snug flex-1">{toastMessage}</p>
+          <p className="text-sm leading-snug flex-1">{toastMessage}</p>
           <button
             type="button"
             onClick={openDrawer}

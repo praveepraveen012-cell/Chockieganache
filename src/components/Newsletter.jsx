@@ -38,10 +38,10 @@ export default function Newsletter() {
             <span className="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-light mb-2">
               Stay Connected
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-choc-cream mb-2">
+            <h2 className="font-display text-[26px] sm:text-[32px] font-semibold text-choc-cream mb-2">
               Join the Chockie Ganache Circle
             </h2>
-            <p className="text-sm text-choc-cream/80">
+            <p className="text-[15px] sm:text-[16px] text-choc-cream/85">
               Receive seasonal flavour updates, festive gifting launches, and sweet announcements from our Bangalore studio.
             </p>
           </div>

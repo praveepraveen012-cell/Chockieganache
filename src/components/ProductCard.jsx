@@ -48,7 +48,7 @@ export default function ProductCard({ product, dark = false }) {
         </span>
 
         <h3
-          className={`font-display text-lg font-semibold mb-1.5 leading-snug ${
+          className={`font-display text-[19px] sm:text-[21px] font-semibold mb-2 leading-snug ${
             dark ? 'text-choc-cream' : 'text-choc-dark'
           }`}
         >
@@ -58,8 +58,8 @@ export default function ProductCard({ product, dark = false }) {
         </h3>
 
         <p
-          className={`text-xs leading-relaxed mb-4 flex-1 ${
-            dark ? 'text-choc-cream/80' : 'text-choc-muted'
+          className={`text-[15px] leading-relaxed mb-4 flex-1 ${
+            dark ? 'text-choc-cream/85' : 'text-choc-muted'
           }`}
         >
           {product.shortDesc}
@@ -120,7 +120,7 @@ export default function ProductCard({ product, dark = false }) {
             <button
               type="button"
               onClick={handleAdd}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm text-xs font-semibold uppercase tracking-wide transition-all duration-200 ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm text-[14px] font-semibold uppercase tracking-wide transition-all duration-200 ${
                 justAdded
                   ? 'bg-emerald-600 text-white'
                   : 'bg-choc-gold text-choc-dark hover:bg-choc-gold-light'
@@ -132,7 +132,7 @@ export default function ProductCard({ product, dark = false }) {
 
             <Link
               to={`/product/${product.id}`}
-              className={`px-3 py-2 rounded-sm border text-xs font-semibold uppercase tracking-wide transition-colors ${
+              className={`px-3 py-2 rounded-sm border text-[14px] font-semibold uppercase tracking-wide transition-colors ${
                 dark
                   ? 'border-choc-cream/40 text-choc-cream hover:bg-choc-cream hover:text-choc-dark'
                   : 'border-choc-dark/40 text-choc-dark hover:bg-choc-dark hover:text-choc-cream'

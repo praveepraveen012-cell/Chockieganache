@@ -1,80 +1,64 @@
-import { products } from '../data/products';
-import { faqKnowledgeBase } from '../data/faq';
-import { buildGeneralWhatsAppUrl } from './whatsappService';
+import { siteConfig } from '../config/siteConfig';
 
 /**
- * Grounded, deterministic assistant backed by Chockie Ganache's actual
- * product catalogue and verified FAQ knowledge base.
+ * Sends a conversational turn (message + prior history) to the secure backend AI endpoint.
+ * Never exposes API keys in the browser. Handles unconfigured or offline backends gracefully.
  */
-export function getChatbotResponse(rawQuery) {
-  const query = (rawQuery || '').toLowerCase().trim();
-
-  if (!query) {
+export async function sendChatMessage(message, history = []) {
+  const trimmed = (message || '').trim();
+  if (!trimmed) {
     return {
-      text: 'Please type a question about our cakes, chocolates, brownies, fudges, ordering, or contact details.',
-      links: []
+      ok: false,
+      configured: true,
+      reply: 'Please enter a message so I can help you.'
     };
   }
 
-  // 1. Check direct product name matches first (without displaying prices)
-  const stopWords = new Set(['what', 'have', 'show', 'with', 'price', 'cost', 'does', 'your', 'available', 'cakes', 'chocolates', 'brownies', 'fudges']);
-  const words = query
-    .replace(/[^a-z0-9\s]/g, '')
-    .split(/\s+/)
-    .filter((w) => w.length > 3 && !stopWords.has(w));
-
-  const matchedProducts = words.length
-    ? products.filter((p) => {
-        const nameLower = p.name.toLowerCase();
-        return nameLower.includes(query) || words.some((w) => nameLower.includes(w));
+  try {
+    const res = await fetch(siteConfig.api.chatEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: trimmed,
+        history: history.map((m) => ({
+          role: m.role === 'user' ? 'user' : 'assistant',
+          content: m.text
+        }))
       })
-    : [];
+    });
 
-  if (matchedProducts.length > 0 && matchedProducts.length <= 4 && !query.includes('how')) {
-    const list = matchedProducts
-      .map((p) => `• ${p.name} (${p.categoryLabel}) — ${p.shortDesc}`)
-      .join('\n');
+    const data = await res.json().catch(() => null);
+
+    if (res.ok && data && data.ok && data.reply) {
+      return {
+        ok: true,
+        configured: true,
+        reply: data.reply
+      };
+    }
+
+    if (data && data.configured === false) {
+      return {
+        ok: false,
+        configured: false,
+        reply:
+          data.message ||
+          `The AI assistant requires server-side API key configuration. In the meantime, you can reach our team directly on WhatsApp at ${siteConfig.phoneDisplay}.`
+      };
+    }
+
     return {
-      text: `Here is what I found in our catalogue:\n\n${list}`,
-      links: matchedProducts.map((p) => ({
-        label: `View ${p.name}`,
-        to: `/product/${p.id}`
-      }))
+      ok: false,
+      configured: true,
+      reply:
+        (data && data.message) ||
+        `I could not reach the assistant service right now. Please try again or message us on WhatsApp at ${siteConfig.phoneDisplay}.`
+    };
+  } catch {
+    return {
+      ok: false,
+      configured: false,
+      reply: `The AI assistant backend (${siteConfig.api.chatEndpoint}) is currently unavailable or not configured in this environment. For immediate help, please chat with us on WhatsApp at ${siteConfig.phoneDisplay}.`
     };
   }
-
-  // 2. Score against verified FAQ knowledge base
-  let bestEntry = null;
-  let bestScore = 0;
-
-  for (const entry of faqKnowledgeBase) {
-    let score = 0;
-    for (const kw of entry.keywords) {
-      if (query.includes(kw)) {
-        score += kw.length > 5 ? 2 : 1;
-      }
-    }
-    if (score > bestScore) {
-      bestScore = score;
-      bestEntry = entry;
-    }
-  }
-
-  if (bestEntry && bestScore > 0) {
-    return {
-      text: bestEntry.answer,
-      links: bestEntry.links || []
-    };
-  }
-
-  // 3. Honest fallback directing to WhatsApp
-  return {
-    text: 'I want to make sure you get accurate information! I could not find an exact answer for that in our verified catalogue. Please chat directly with our team on WhatsApp for personalised assistance.',
-    links: [
-      {
-        label: 'Ask on WhatsApp',
-        href: buildGeneralWhatsAppUrl(`Hello Chockie Ganache! I have a question: ${rawQuery}`)
-      }
-    ]
-  };
 }

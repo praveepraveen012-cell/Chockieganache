@@ -62,18 +62,18 @@ export default function Home() {
             <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-dark mb-2">
               Our Story &middot; Est. {siteConfig.establishedYear}
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-choc-dark mb-4">
+            <h2 className="font-display text-[28px] sm:text-[36px] lg:text-[40px] font-semibold text-choc-dark mb-4 leading-tight">
               Silky Smooth Perfection, Crafted with Prior Care
             </h2>
-            <p className="text-sm sm:text-base text-choc-muted mb-4 leading-relaxed">
+            <p className="text-[15px] sm:text-[17px] text-choc-muted mb-4 leading-relaxed">
               Chockie Ganache began its mass production journey in {siteConfig.establishedYear} in Bangalore with a heartfelt commitment: to create high-quality, delicious chocolate that brings joy to people’s lives.
             </p>
-            <p className="text-sm sm:text-base text-choc-muted mb-7 leading-relaxed">
+            <p className="text-[15px] sm:text-[17px] text-choc-muted mb-7 leading-relaxed">
               From timeless plain milk, dark, and white chocolates to celebratory ganache cakes, roasted nut brownies, and slow-crafted fudges, every creation is homemade with ethically sourced ingredients and sustainable practices.
             </p>
             <Link
               to="/about"
-              className="inline-block px-7 py-3 rounded-sm bg-choc-dark text-choc-cream text-xs font-semibold uppercase tracking-wider hover:bg-choc-cocoa transition-colors"
+              className="inline-block px-7 py-3.5 rounded-sm bg-choc-dark text-choc-cream text-[14px] sm:text-[15px] font-semibold uppercase tracking-wider hover:bg-choc-cocoa transition-colors"
             >
               Discover Our Story
             </Link>
@@ -91,10 +91,10 @@ export default function Home() {
               <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-dark mb-2">
                 Patisserie &amp; Celebrations
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-choc-dark mb-2">
+              <h2 className="font-display text-[28px] sm:text-[36px] font-semibold text-choc-dark mb-2">
                 Signature Cake Collection
               </h2>
-              <p className="text-sm text-choc-muted max-w-xl">
+              <p className="text-[15px] sm:text-[17px] text-choc-muted max-w-xl">
                 Handcrafted celebration cakes across rich chocolate ganache, classic White Forest, Red Velvet, and bespoke party themes.
               </p>
             </div>
@@ -118,10 +118,10 @@ export default function Home() {
               <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-light mb-2">
                 A Chocolate Lover’s Paradise
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-choc-cream mb-2">
+              <h2 className="font-display text-[28px] sm:text-[36px] font-semibold text-choc-cream mb-2">
                 Artisanal Chocolate Collection
               </h2>
-              <p className="text-sm text-choc-cream/80 max-w-xl">
+              <p className="text-[15px] sm:text-[17px] text-choc-cream/85 max-w-xl">
                 Explore timeless classics, bold dark treats, fruity infusions, and creamy milk creations.
               </p>
             </div>
@@ -171,13 +171,13 @@ export default function Home() {
             <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-dark mb-2">
               Baked &amp; Slow-Crafted
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-choc-dark mb-4">
+            <h2 className="font-display text-[28px] sm:text-[36px] font-semibold text-choc-dark mb-4 leading-tight">
               Fudgy Brownies &amp; Homemade Chocolate Fudges
             </h2>
-            <p className="text-sm sm:text-base text-choc-muted mb-4 leading-relaxed">
+            <p className="text-[15px] sm:text-[17px] text-choc-muted mb-4 leading-relaxed">
               From freshly baked chocolate brownies topped with roasted cashews and almonds to our signature Almond, Walnut, Double, and Classic Chocolate Fudges, every batch is crafted for deep cocoa satisfaction.
             </p>
-            <p className="text-sm sm:text-base text-choc-muted mb-7 leading-relaxed">
+            <p className="text-[15px] sm:text-[17px] text-choc-muted mb-7 leading-relaxed">
               Available as single treats, family boxes, and hygienically sealed Chockie Ganache packs for corporate and festive gifting.
             </p>
             <div className="flex flex-wrap gap-3">

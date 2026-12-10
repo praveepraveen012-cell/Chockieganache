@@ -38,12 +38,14 @@ describe('Header & Footer', () => {
     expect(screen.getByRole('button', { name: /Open Shopping Cart/i })).toHaveTextContent('0');
   });
 
-  it('renders Hero with official chockieganache-hero.mp4 video and object-contain', () => {
+  it('renders Hero with full-width official chockieganache-hero.mp4 video', () => {
     wrap(<Hero />);
     const video = screen.getByLabelText(/Chockie Ganache official hero banner video/i);
     const source = video.querySelector('source');
     expect(source).toHaveAttribute('src', '/videos/chockieganache-hero.mp4');
-    expect(video.className).toContain('object-contain');
+    expect(video.className).toContain('w-full');
+    expect(video.className).toContain('h-auto');
+    expect(video.className).toContain('block');
   });
 
   it('omits enquiry form from Home page and includes it with map on Contact page', () => {
@@ -111,18 +113,49 @@ describe('Floating Chatbots', () => {
     expect(link.getAttribute('href')).toContain('https://wa.me/919035405857?text=');
   });
 
-  it('opens HelperChatbot via AI robot button, shows welcome message, answers quick questions, and falls back to WhatsApp', () => {
+  it('opens cream Chockie Assistant without preloaded questions, sends conversation history to AI backend, and handles unconfigured backend', async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          ok: true,
+          configured: true,
+          reply: 'Hello! Welcome to Chockie Ganache. Would you like to explore our chocolates, cakes or brownies?'
+        })
+      })
+      .mockResolvedValueOnce({
+        ok: false,
+        json: async () => ({
+          ok: false,
+          configured: false,
+          message: 'AI assistant API is not configured on this server yet.'
+        })
+      });
+
     wrap(<HelperChatbot />);
     fireEvent.click(screen.getByRole('button', { name: /Open AI virtual assistant/i }));
-    expect(screen.getByText(/virtual shopping assistant/i)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'What cakes are available?' }));
-    expect(screen.getAllByText(/Classic Dark Chocolate Ganache Cake/i).length).toBeGreaterThan(0);
+    expect(screen.getByText('Hello! Welcome to Chockie Ganache. How can I help you today?')).toBeInTheDocument();
+    expect(screen.queryByText('What cakes are available?')).not.toBeInTheDocument();
 
-    // Unknown question triggers WhatsApp fallback without inventing info
-    fireEvent.change(screen.getByLabelText('Ask a question'), { target: { value: 'Do you sell pizza?' } });
+    fireEvent.change(screen.getByLabelText('Type your message'), { target: { value: 'Hi' } });
     fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
-    expect(screen.getByRole('link', { name: /Ask on WhatsApp/i })).toBeInTheDocument();
+
+    await waitFor(() => {
+      expect(screen.getByText(/Would you like to explore our chocolates/i)).toBeInTheDocument();
+    });
+
+    // Follow-up when backend is unconfigured
+    fireEvent.change(screen.getByLabelText('Type your message'), { target: { value: 'Do you have cakes?' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
+
+    await waitFor(() => {
+      expect(screen.getByText(/AI assistant API is not configured/i)).toBeInTheDocument();
+    });
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    fetchMock.mockRestore();
   });
 });
 

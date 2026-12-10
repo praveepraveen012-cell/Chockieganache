@@ -102,10 +102,10 @@ export default function Shop() {
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-light mb-2">
             Full Catalogue
           </p>
-          <h1 className="font-display text-3xl sm:text-5xl font-semibold text-choc-cream mb-2">
+          <h1 className="font-display text-[32px] sm:text-[44px] font-semibold text-choc-cream mb-2">
             Our Products
           </h1>
-          <p className="text-sm text-choc-cream/80 max-w-2xl mx-auto">
+          <p className="text-[15px] sm:text-[17px] text-choc-cream/85 max-w-2xl mx-auto">
             Explore every handmade chocolate, celebration cake, roasted nut brownie, and slow-crafted fudge from Chockie Ganache.
           </p>
         </div>

@@ -23,7 +23,8 @@ export const siteConfig = {
   },
   api: {
     contactEndpoint: '/api/contact.php',
-    newsletterEndpoint: '/api/newsletter.php'
+    newsletterEndpoint: '/api/newsletter.php',
+    chatEndpoint: '/api/chat.php'
   },
   whatsappDefaultGreeting:
     'Hello Chockie Ganache! I would like to know more about your products.',
