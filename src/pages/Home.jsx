@@ -146,7 +146,7 @@ export default function Home() {
                 src={assetUrl('/images/brownie-almond.jpg')}
                 alt="Stacked almond-topped Chockie Ganache chocolate brownies"
                 loading="lazy"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-center"
               />
             </div>
             <div className="aspect-square rounded-md overflow-hidden shadow-sm">
