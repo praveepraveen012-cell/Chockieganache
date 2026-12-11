@@ -137,34 +137,16 @@ export default function Home() {
         </RevealSection>
       </section>
 
-      {/* Brownies & Fudges Mosaic */}
+      {/* Brownies & Fudges Showcase */}
       <section className="py-14 lg:py-16 bg-choc-cream">
         <RevealSection className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          <div className="grid grid-cols-2 gap-4">
-            <div className="row-span-2 rounded-md overflow-hidden shadow-md">
-              <img
-                src={assetUrl('/images/brownie-almond.jpg')}
-                alt="Stacked almond-topped Chockie Ganache chocolate brownies"
-                loading="lazy"
-                className="w-full h-full object-cover object-center"
-              />
-            </div>
-            <div className="aspect-square rounded-md overflow-hidden shadow-sm">
-              <img
-                src={assetUrl('/images/brownie-nut-single.jpg')}
-                alt="Plated roasted nut chocolate brownie"
-                loading="lazy"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="aspect-square rounded-md overflow-hidden shadow-sm">
-              <img
-                src={assetUrl('/images/brownie-branded-boxes.jpg')}
-                alt="Chockie Ganache packed brownie gift boxes"
-                loading="lazy"
-                className="w-full h-full object-cover"
-              />
-            </div>
+          <div className="rounded-md overflow-hidden shadow-lg aspect-[4/3]">
+            <img
+              src={assetUrl('/images/brownie-almond.jpg')}
+              alt="Stacked almond-topped Chockie Ganache chocolate brownies"
+              loading="lazy"
+              className="w-full h-full object-cover object-center"
+            />
           </div>
 
           <div>
