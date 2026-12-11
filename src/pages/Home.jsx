@@ -51,8 +51,8 @@ export default function Home() {
         <RevealSection className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           <div className="rounded-md overflow-hidden shadow-lg aspect-[4/3]">
             <img
-              src={assetUrl('/images/editorial-chocolate-flatlay.jpg')}
-              alt="Artisanal Chockie Ganache chocolates, nuts, and cocoa"
+              src={assetUrl('/images/chocolates-fudge.jpg')}
+              alt="Homemade Chockie Ganache chocolates and fudge"
               loading="lazy"
               className="w-full h-full object-cover"
             />
@@ -143,8 +143,8 @@ export default function Home() {
           <div className="grid grid-cols-2 gap-4">
             <div className="row-span-2 rounded-md overflow-hidden shadow-md">
               <img
-                src={assetUrl('/images/brownie-nut-tray.jpg')}
-                alt="Freshly baked Chockie Ganache roasted nut brownies tray"
+                src={assetUrl('/images/brownie-almond.jpg')}
+                alt="Stacked almond-topped Chockie Ganache chocolate brownies"
                 loading="lazy"
                 className="w-full h-full object-cover"
               />

@@ -241,8 +241,8 @@ export const products = [
     price: null,
     unit: 'Per Piece / Box',
     tag: 'Freshly Baked',
-    image: '/images/brownie-nut-single.jpg',
-    gallery: ['/images/brownie-nut-single.jpg', '/images/brownie-nut-tray.jpg'],
+    image: '/images/brownie-almond.jpg',
+    gallery: ['/images/brownie-almond.jpg', '/images/brownie-nut-single.jpg', '/images/brownie-nut-tray.jpg'],
     shortDesc: 'Fudgy, rich chocolate brownie generously topped with roasted cashews and almonds.',
     description: 'Baked in small batches for a crackly top and dense, fudgy centre, finished with toasted nut pieces in every square.',
     variants: ['Single Piece', 'Box of 4', 'Box of 6', 'Full Tray']
@@ -255,8 +255,8 @@ export const products = [
     price: null,
     unit: 'Gift Pack',
     tag: 'Gifting',
-    image: '/images/brownie-branded-boxes.jpg',
-    gallery: ['/images/brownie-branded-boxes.jpg', '/images/brownie-assorted-packs.jpg'],
+    image: '/images/brownie-fudgy.jpg',
+    gallery: ['/images/brownie-fudgy.jpg', '/images/brownie-branded-boxes.jpg', '/images/brownie-assorted-packs.jpg'],
     shortDesc: 'Hygienically packed Chockie Ganache brownies—classic fudge and nut-topped varieties.',
     description: 'Individually sealed and labeled in Chockie Ganache packs, ideal for corporate gifting, party favours, and family sharing.',
     variants: ['Pack of 2', 'Pack of 4', 'Bulk Order']
@@ -313,8 +313,8 @@ export const products = [
     price: 250,
     unit: '100 g',
     tag: 'Classic',
-    image: '/images/editorial-chocolate-flatlay.jpg',
-    gallery: ['/images/editorial-chocolate-flatlay.jpg'],
+    image: '/images/chocolates-fudge.jpg',
+    gallery: ['/images/chocolates-fudge.jpg', '/images/editorial-chocolate-flatlay.jpg'],
     shortDesc: 'Pure, silky homemade chocolate fudge—our timeless signature confection.',
     description: 'Crafted in small batches since 2022, delivering rich chocolate flavour and smooth fudge texture.',
     variants: ['100 g']
