@@ -33,10 +33,10 @@ export default function CategorySection() {
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div
-                className="absolute inset-0"
+                className="absolute inset-0 transition-opacity duration-300"
                 style={{
                   background:
-                    'linear-gradient(180deg, rgba(53,26,22,0.06) 35%, rgba(32,13,10,0.88) 100%)'
+                    'linear-gradient(180deg, rgba(127,27,70,0.06) 35%, rgba(53,25,35,0.88) 100%)'
                 }}
               />
               <div className="relative z-10 p-6 text-choc-cream">

@@ -33,7 +33,7 @@ export default function Newsletter() {
   return (
     <section className="py-14 bg-choc-cream">
       <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
-        <div className="bg-choc-cocoa border border-choc-gold/40 rounded-md p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center text-choc-cream">
+        <div className="bg-berry-secondary border border-choc-gold/50 rounded-md p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center text-choc-cream shadow-lg">
           <div>
             <span className="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-light mb-2">
               Stay Connected

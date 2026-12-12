@@ -7,7 +7,7 @@ import { buildGeneralWhatsAppUrl } from '../services/whatsappService';
 export default function Contact() {
   return (
     <>
-      <section className="bg-choc-dark text-choc-cream py-12 text-center border-b-2 border-choc-gold">
+      <section className="bg-berry-secondary text-choc-cream py-12 text-center border-b-2 border-choc-gold">
         <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-light mb-2">
             Get In Touch

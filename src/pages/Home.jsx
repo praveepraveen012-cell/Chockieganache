@@ -110,8 +110,8 @@ export default function Home() {
         </RevealSection>
       </section>
 
-      {/* Artisanal Chocolate Collection */}
-      <section className="py-14 lg:py-16 bg-choc-dark text-choc-cream">
+      {/* Artisanal Chocolate Collection (Strawberry Burgundy-to-Dusty-Pink Gradient) */}
+      <section className="py-14 lg:py-16 bg-berry-primary text-choc-cream">
         <RevealSection className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
@@ -137,8 +137,8 @@ export default function Home() {
         </RevealSection>
       </section>
 
-      {/* Brownies & Fudges Showcase */}
-      <section className="py-14 lg:py-16 bg-choc-cream">
+      {/* Brownies & Fudges Showcase (Ivory-to-Blush Gradient) */}
+      <section className="py-14 lg:py-16 bg-ivory-blush">
         <RevealSection className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           <div className="rounded-md overflow-hidden shadow-lg aspect-[4/3]">
             <img
@@ -237,7 +237,10 @@ export default function Home() {
         className="relative py-20 bg-cover bg-center text-center text-choc-cream"
         style={{ backgroundImage: `url('${assetUrl('/images/hero-truffles-banner.jpg')}')` }}
       >
-        <div className="absolute inset-0 bg-choc-dark/75" />
+        <div
+          className="absolute inset-0"
+          style={{ background: 'linear-gradient(135deg, rgba(127,27,70,0.86) 0%, rgba(169,77,105,0.78) 60%, rgba(217,159,152,0.72) 100%)' }}
+        />
         <div className="relative z-10 w-[94%] max-w-3xl mx-auto px-2 sm:px-4">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-light mb-2">
             Our Vision

@@ -5,7 +5,7 @@ import { assetUrl } from '../utils/assetUrl';
 
 export default function Footer() {
   return (
-    <footer className="bg-choc-dark text-choc-cream/90 pt-14 pb-20 md:pb-8 border-t border-choc-gold/30">
+    <footer className="bg-berry-footer text-choc-cream pt-14 pb-20 md:pb-8 border-t border-choc-gold/40">
       <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-10 border-b border-choc-cream/15">
           <div>
