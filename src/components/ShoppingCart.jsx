@@ -2,23 +2,39 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Trash2, Plus, Minus, ShoppingBag, MessageSquare } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { buildWhatsAppOrderUrl } from '../services/whatsappService';
+import { buildWhatsAppOrderUrl, getLocalTodayISO } from '../services/whatsappService';
 import { siteConfig } from '../config/siteConfig';
 import { assetUrl } from '../utils/assetUrl';
 
 export default function ShoppingCart({ compact = false, onCloseDrawer }) {
   const { cartItems, updateQty, removeItem, clearCart } = useCart();
+  const todayISO = getLocalTodayISO();
 
   const [customer, setCustomer] = useState({
     name: '',
     phone: '',
     email: '',
     orderType: 'Delivery',
+    houseNo: '',
+    street: '',
+    city: '',
+    state: '',
+    pinCode: '',
     preferredDate: '',
     notes: ''
   });
   const [error, setError] = useState('');
   const [submittedNotice, setSubmittedNotice] = useState(false);
+
+  const handleDateChange = (val) => {
+    if (val && val < todayISO) {
+      setError('Past dates cannot be selected. Please choose today or a future date.');
+      setCustomer((prev) => ({ ...prev, preferredDate: '' }));
+      return;
+    }
+    setError('');
+    setCustomer((prev) => ({ ...prev, preferredDate: val }));
+  };
 
   const handleOrderSubmit = (e) => {
     e.preventDefault();
@@ -28,9 +44,40 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
       setError('Please enter your full name.');
       return;
     }
+
     const digits = customer.phone.replace(/\D/g, '');
     if (digits.length < 10) {
       setError('Please enter a valid 10-digit mobile number.');
+      return;
+    }
+
+    if (customer.email.trim()) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(customer.email.trim())) {
+        setError('Please enter a valid email address.');
+        return;
+      }
+    }
+
+    if (customer.orderType === 'Delivery') {
+      if (
+        !customer.houseNo.trim() ||
+        !customer.street.trim() ||
+        !customer.city.trim() ||
+        !customer.state.trim()
+      ) {
+        setError('Please complete all delivery address fields (House/Flat No, Street/Area, City, State).');
+        return;
+      }
+      const pinDigits = customer.pinCode.replace(/\D/g, '');
+      if (pinDigits.length !== 6) {
+        setError('Please enter a valid 6-digit PIN Code.');
+        return;
+      }
+    }
+
+    if (customer.preferredDate && customer.preferredDate < todayISO) {
+      setError('Delivery date cannot be in the past. Please choose today or a future date.');
       return;
     }
 
@@ -47,10 +94,10 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
           Your Cart Is Empty
         </h3>
         <p className="text-sm text-choc-muted mb-6">
-          Explore our handmade chocolates, celebration cakes, brownies, and fudges to get started.
+          Explore our homemade chocolates, celebration cakes, brownies, and fudges to get started.
         </p>
         <Link
-          to="/shop"
+          to="/chocolates"
           onClick={onCloseDrawer}
           className="inline-block px-6 py-3 rounded-sm bg-choc-dark text-choc-cream text-xs font-semibold uppercase tracking-wider hover:bg-choc-cocoa transition-colors"
         >
@@ -137,15 +184,16 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
         ))}
       </div>
 
-      {/* Customer Details & WhatsApp Order Enquiry Form */}
+      {/* Customer Details & Delivery Address Form */}
       <form
         onSubmit={handleOrderSubmit}
+        noValidate
         className={`${
           compact ? '' : 'lg:col-span-5'
         } bg-white p-5 sm:p-6 rounded-md border border-choc-rich/15 shadow-sm space-y-4`}
       >
         <h3 className="font-display text-lg font-semibold text-choc-dark border-b border-choc-rich/10 pb-2">
-          Customer Order Details
+          Customer &amp; Delivery Details
         </h3>
 
         <div>
@@ -160,27 +208,28 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
           />
         </div>
 
-        <div>
-          <label className="block text-xs font-medium text-choc-dark mb-1">Mobile Number *</label>
-          <input
-            type="tel"
-            required
-            value={customer.phone}
-            onChange={(e) => setCustomer({ ...customer, phone: e.target.value })}
-            placeholder="10-digit mobile / WhatsApp number"
-            className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
-          />
-        </div>
-
-        <div>
-          <label className="block text-xs font-medium text-choc-dark mb-1">Email Address (Optional)</label>
-          <input
-            type="email"
-            value={customer.email}
-            onChange={(e) => setCustomer({ ...customer, email: e.target.value })}
-            placeholder="you@example.com"
-            className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
-          />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label className="block text-xs font-medium text-choc-dark mb-1">Mobile Number *</label>
+            <input
+              type="tel"
+              required
+              value={customer.phone}
+              onChange={(e) => setCustomer({ ...customer, phone: e.target.value })}
+              placeholder="10-digit mobile"
+              className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-choc-dark mb-1">Email Address</label>
+            <input
+              type="email"
+              value={customer.email}
+              onChange={(e) => setCustomer({ ...customer, email: e.target.value })}
+              placeholder="you@example.com"
+              className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
+            />
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -196,29 +245,104 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-choc-dark mb-1">Preferred Date</label>
+            <label htmlFor="deliveryDate" className="block text-xs font-medium text-choc-dark mb-1">
+              Delivery Date
+            </label>
             <input
+              id="deliveryDate"
               type="date"
+              min={todayISO}
               value={customer.preferredDate}
-              onChange={(e) => setCustomer({ ...customer, preferredDate: e.target.value })}
+              onChange={(e) => handleDateChange(e.target.value)}
               className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
             />
           </div>
         </div>
 
+        {customer.orderType === 'Delivery' && (
+          <div className="space-y-3 pt-2 border-t border-choc-rich/10">
+            <div className="text-xs font-semibold uppercase tracking-wider text-choc-gold-dark">
+              Complete Delivery Address
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-medium text-choc-dark mb-1">House / Flat Number *</label>
+                <input
+                  type="text"
+                  required
+                  value={customer.houseNo}
+                  onChange={(e) => setCustomer({ ...customer, houseNo: e.target.value })}
+                  placeholder="e.g. Flat 204, Green Park"
+                  className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-choc-dark mb-1">Street / Area *</label>
+                <input
+                  type="text"
+                  required
+                  value={customer.street}
+                  onChange={(e) => setCustomer({ ...customer, street: e.target.value })}
+                  placeholder="e.g. Tata Nagar Circle"
+                  className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label className="block text-xs font-medium text-choc-dark mb-1">City *</label>
+                <input
+                  type="text"
+                  required
+                  value={customer.city}
+                  onChange={(e) => setCustomer({ ...customer, city: e.target.value })}
+                  placeholder="Bangalore"
+                  className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-choc-dark mb-1">State *</label>
+                <input
+                  type="text"
+                  required
+                  value={customer.state}
+                  onChange={(e) => setCustomer({ ...customer, state: e.target.value })}
+                  placeholder="Karnataka"
+                  className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-choc-dark mb-1">PIN Code *</label>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={6}
+                  required
+                  value={customer.pinCode}
+                  onChange={(e) => setCustomer({ ...customer, pinCode: e.target.value })}
+                  placeholder="560094"
+                  className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
+                />
+              </div>
+            </div>
+          </div>
+        )}
+
         <div>
-          <label className="block text-xs font-medium text-choc-dark mb-1">Additional Instructions</label>
+          <label className="block text-xs font-medium text-choc-dark mb-1">Additional Order Instructions</label>
           <textarea
             rows="2"
             value={customer.notes}
             onChange={(e) => setCustomer({ ...customer, notes: e.target.value })}
-            placeholder="Cake message, flavour notes, or delivery address..."
+            placeholder="Cake message, flavour notes, or landmark..."
             className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
           />
         </div>
 
         {error && (
-          <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-sm px-3 py-2">
+          <p role="alert" className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-sm px-3 py-2">
             {error}
           </p>
         )}
@@ -238,7 +362,7 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
         </button>
 
         <Link
-          to="/shop"
+          to="/chocolates"
           onClick={onCloseDrawer}
           className="block text-center text-xs font-medium text-choc-dark underline hover:text-choc-gold-dark"
         >

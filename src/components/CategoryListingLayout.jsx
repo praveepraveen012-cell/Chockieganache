@@ -1,42 +1,41 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
 import { SlidersHorizontal, X } from 'lucide-react';
-import ProductGrid from '../components/ProductGrid';
-import { products } from '../data/products';
+import ProductGrid from './ProductGrid';
 
-const CATEGORIES = [
-  { id: 'all', label: 'All Products' },
-  { id: 'cakes', label: 'Cakes' },
-  { id: 'chocolates', label: 'Chocolates' },
-  { id: 'brownies', label: 'Brownies' },
-  { id: 'fudges', label: 'Chocolate Fudges' }
-];
-
-export default function Shop() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const initialCat = searchParams.get('category') || 'all';
-  const [category, setCategory] = useState(initialCat);
+export default function CategoryListingLayout({
+  eyebrow,
+  title,
+  subtitle,
+  items,
+  subcategories,
+  initialSub = 'all'
+}) {
+  const [selectedSub, setSelectedSub] = useState(initialSub);
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('featured');
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
   useEffect(() => {
-    const paramCat = searchParams.get('category') || 'all';
-    setCategory(paramCat);
-  }, [searchParams]);
+    setSelectedSub(initialSub || 'all');
+  }, [initialSub]);
 
-  const categoryCounts = useMemo(() => {
-    const counts = { all: products.length };
-    for (const p of products) {
-      counts[p.category] = (counts[p.category] || 0) + 1;
+  const counts = useMemo(() => {
+    const map = { all: items.length };
+    for (const sub of subcategories) {
+      if (sub.id !== 'all') {
+        map[sub.id] = items.filter(sub.filter).length;
+      }
     }
-    return counts;
-  }, []);
+    return map;
+  }, [items, subcategories]);
 
   const filtered = useMemo(() => {
-    let list = products.slice();
-    if (category !== 'all') {
-      list = list.filter((p) => p.category === category);
+    let list = items.slice();
+    if (selectedSub !== 'all') {
+      const subObj = subcategories.find((s) => s.id === selectedSub);
+      if (subObj && subObj.filter) {
+        list = list.filter(subObj.filter);
+      }
     }
     if (search.trim()) {
       const q = search.toLowerCase();
@@ -53,40 +52,35 @@ export default function Shop() {
       list.sort((a, b) => b.name.localeCompare(a.name));
     }
     return list;
-  }, [category, search, sort]);
+  }, [items, subcategories, selectedSub, search, sort]);
 
-  const handleSelectCategory = (id) => {
-    setCategory(id);
-    if (id === 'all') {
-      setSearchParams({});
-    } else {
-      setSearchParams({ category: id });
-    }
+  const handleSelect = (id) => {
+    setSelectedSub(id);
     setMobileFilterOpen(false);
   };
 
   const SidebarList = () => (
     <ul className="divide-y divide-choc-rich/10">
-      {CATEGORIES.map((c) => {
-        const active = category === c.id;
+      {subcategories.map((sub) => {
+        const active = selectedSub === sub.id;
         return (
-          <li key={c.id}>
+          <li key={sub.id}>
             <button
               type="button"
-              onClick={() => handleSelectCategory(c.id)}
-              className={`w-full flex items-center justify-between px-3.5 py-3 text-sm rounded-sm transition-all duration-200 ${
+              onClick={() => handleSelect(sub.id)}
+              className={`w-full flex items-center justify-between px-3.5 py-3 text-[15px] rounded-sm transition-all duration-200 ${
                 active
-                  ? 'bg-choc-dark text-choc-gold-light font-semibold'
+                  ? 'bg-choc-dark text-choc-gold-light font-semibold shadow-xs'
                   : 'text-choc-dark hover:bg-choc-cream hover:text-choc-gold-dark'
               }`}
             >
-              <span>{c.label}</span>
+              <span>{sub.label}</span>
               <span
                 className={`text-xs px-2 py-0.5 rounded-sm ${
                   active ? 'bg-choc-gold text-choc-dark font-bold' : 'text-choc-muted'
                 }`}
               >
-                {categoryCounts[c.id] || 0}
+                {counts[sub.id] ?? 0}
               </span>
             </button>
           </li>
@@ -100,13 +94,13 @@ export default function Shop() {
       <section className="bg-choc-dark text-choc-cream py-12 text-center border-b-2 border-choc-gold">
         <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-light mb-2">
-            Full Catalogue
+            {eyebrow}
           </p>
           <h1 className="font-display text-[32px] sm:text-[44px] font-semibold text-choc-cream mb-2">
-            Our Products
+            {title}
           </h1>
           <p className="text-[15px] sm:text-[17px] text-choc-cream/85 max-w-2xl mx-auto">
-            Explore every handmade chocolate, celebration cake, roasted nut brownie, and slow-crafted fudge from Chockie Ganache.
+            {subtitle}
           </p>
         </div>
       </section>
@@ -137,7 +131,7 @@ export default function Shop() {
                     <SlidersHorizontal className="w-4 h-4 text-choc-gold-light" />
                     Filter
                   </button>
-                  <span className="text-xs text-choc-muted">
+                  <span className="text-[14px] text-choc-muted">
                     Showing <strong className="text-choc-dark">{filtered.length}</strong> products
                   </span>
                 </div>
@@ -149,13 +143,13 @@ export default function Shop() {
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search products..."
                     aria-label="Search products"
-                    className="w-full sm:w-56 px-3.5 py-2 text-xs rounded-sm border border-choc-rich/20 bg-white focus:outline-none focus:border-choc-gold-dark"
+                    className="w-full sm:w-56 px-3.5 py-2 text-[14px] rounded-sm border border-choc-rich/20 bg-white focus:outline-none focus:border-choc-gold-dark"
                   />
                   <select
                     value={sort}
                     onChange={(e) => setSort(e.target.value)}
                     aria-label="Sort products"
-                    className="px-3.5 py-2 text-xs rounded-sm border border-choc-rich/20 bg-white focus:outline-none focus:border-choc-gold-dark"
+                    className="px-3.5 py-2 text-[14px] rounded-sm border border-choc-rich/20 bg-white focus:outline-none focus:border-choc-gold-dark"
                   >
                     <option value="featured">Featured</option>
                     <option value="name-asc">Name: A–Z</option>
@@ -164,13 +158,15 @@ export default function Shop() {
                 </div>
               </div>
 
-              <ProductGrid items={filtered} columns={3} />
+              <div key={selectedSub} className="category-switch-fade">
+                <ProductGrid items={filtered} columns={3} />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Mobile Category Filter Drawer */}
+      {/* Mobile Collapsible Category Filter Drawer */}
       {mobileFilterOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div

@@ -1,30 +1,50 @@
 import React from 'react';
-import ProductGrid from '../components/ProductGrid';
+import { useSearchParams } from 'react-router-dom';
+import CategoryListingLayout from '../components/CategoryListingLayout';
 import { products } from '../data/products';
 
-export default function Chocolates() {
-  const items = products.filter((p) => p.category === 'chocolates');
-  return (
-    <>
-      <section className="bg-choc-dark text-choc-cream py-12 text-center border-b-2 border-choc-gold">
-        <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-light mb-2">
-            Homemade Confectionery
-          </p>
-          <h1 className="font-display text-3xl sm:text-5xl font-semibold text-choc-cream mb-2">
-            Artisanal Chocolates
-          </h1>
-          <p className="text-sm text-choc-cream/80 max-w-2xl mx-auto">
-            Classic Plain, Milk Crunch, Fruit &amp; Berry Infusions, and Bold Dark Nut Chocolates crafted with care.
-          </p>
-        </div>
-      </section>
+const CHOCOLATE_SUBCATEGORIES = [
+  { id: 'all', label: 'All Products' },
+  {
+    id: 'plain',
+    label: 'Plain Chocolates',
+    filter: (p) => p.categoryLabel === 'Plain Chocolate Products'
+  },
+  {
+    id: 'milk-crunch',
+    label: 'Milk & Crunch Chocolates',
+    filter: (p) => p.categoryLabel === 'Milk Chocolate Products'
+  },
+  {
+    id: 'fruit-berry',
+    label: 'Fruit & Berry Chocolates',
+    filter: (p) => p.categoryLabel === 'Fruit & Berry Chocolates'
+  },
+  {
+    id: 'dark',
+    label: 'Dark Chocolates',
+    filter: (p) => p.categoryLabel === 'Dark Chocolates'
+  },
+  {
+    id: 'fudges',
+    label: 'Chocolate Fudges',
+    filter: (p) => p.category === 'fudges'
+  }
+];
 
-      <section className="py-12 bg-choc-cream">
-        <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
-          <ProductGrid items={items} columns={3} />
-        </div>
-      </section>
-    </>
+export default function Chocolates() {
+  const [searchParams] = useSearchParams();
+  const initialSub = searchParams.get('sub') || 'all';
+  const items = products.filter((p) => p.category === 'chocolates' || p.category === 'fudges');
+
+  return (
+    <CategoryListingLayout
+      eyebrow="Homemade Confectionery"
+      title="Artisanal Chocolates & Fudges"
+      subtitle="Classic Plain, Milk Crunch, Fruit & Berry Infusions, Bold Dark Nut Chocolates, and Homemade Fudges."
+      items={items}
+      subcategories={CHOCOLATE_SUBCATEGORIES}
+      initialSub={initialSub}
+    />
   );
 }

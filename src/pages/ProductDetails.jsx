@@ -39,7 +39,7 @@ export default function ProductDetails() {
         <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
           <div className="text-xs text-choc-muted mb-6">
             <Link to="/" className="hover:underline">Home</Link> &rsaquo;{' '}
-            <Link to="/shop" className="hover:underline">Shop</Link> &rsaquo;{' '}
+            <Link to={`/${product.category === 'fudges' ? 'chocolates?sub=fudges' : product.category}`} className="hover:underline">{product.categoryLabel}</Link> &rsaquo;{' '}
             <span className="text-choc-dark font-medium">{product.name}</span>
           </div>
 

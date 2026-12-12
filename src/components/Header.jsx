@@ -8,7 +8,6 @@ import { assetUrl } from '../utils/assetUrl';
 const NAV_ITEMS = [
   { to: '/', label: 'Home', end: true },
   { to: '/about', label: 'About Us' },
-  { to: '/shop', label: 'Shop' },
   { to: '/cakes', label: 'Cakes' },
   { to: '/chocolates', label: 'Chocolates' },
   { to: '/brownies', label: 'Brownies' },
@@ -36,8 +35,8 @@ export default function Header() {
   return (
     <>
       <div className="bg-choc-dark text-choc-cream text-xs sm:text-[13px] tracking-wide py-2 px-4 text-center border-b border-choc-gold/30">
-        Same-day delivery in Bangalore before 12 PM
-        <span className="hidden sm:inline"> &middot; Custom Cakes, Homemade Chocolates, Brownies &amp; Fudges &middot; WhatsApp: <span className="text-choc-gold-light font-medium">{siteConfig.phoneDisplay}</span></span>
+        Homemade Chocolates, Cakes, Brownies &amp; Fudges
+        <span className="hidden sm:inline"> &middot; Custom &amp; Bulk Gifting Orders &middot; WhatsApp: <span className="text-choc-gold-light font-medium">{siteConfig.phoneDisplay}</span></span>
       </div>
 
       <header

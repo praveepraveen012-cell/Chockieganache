@@ -8,7 +8,9 @@ import Footer from '../components/Footer';
 import Hero from '../components/Hero';
 import Home from '../pages/Home';
 import Contact from '../pages/Contact';
-import Shop from '../pages/Shop';
+import Cakes from '../pages/Cakes';
+import Chocolates from '../pages/Chocolates';
+import Brownies from '../pages/Brownies';
 import ProductCard from '../components/ProductCard';
 import WhatsAppFloat from '../components/WhatsAppFloat';
 import HelperChatbot from '../components/HelperChatbot';
@@ -23,29 +25,28 @@ function wrap(ui, initialEntries = ['/']) {
   );
 }
 
-describe('Header & Footer', () => {
+describe('Header, Hero, Pages & Footer', () => {
   beforeEach(() => {
     localStorage.clear();
   });
 
-  it('renders Header with About Us second, no Shop dropdown, and Cart count', () => {
+  it('renders Header without Shop link, without same-day delivery text, and with Cart count', () => {
     wrap(<Header />);
     const nav = screen.getByRole('navigation', { name: 'Primary Navigation' });
     const links = Array.from(nav.querySelectorAll('a')).map((a) => a.textContent.trim());
-    expect(links).toEqual(['Home', 'About Us', 'Shop', 'Cakes', 'Chocolates', 'Brownies', 'Contact Us']);
-    expect(screen.getAllByRole('link', { name: 'Shop' })[0]).toHaveAttribute('href', '/shop');
-    expect(screen.queryByText('All Products')).not.toBeInTheDocument();
+    expect(links).toEqual(['Home', 'About Us', 'Cakes', 'Chocolates', 'Brownies', 'Contact Us']);
+    expect(screen.queryByText(/Same-day delivery in Bangalore before 12 PM/i)).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Open Shopping Cart/i })).toHaveTextContent('0');
   });
 
-  it('renders Hero with full-width official chockieganache-hero.mp4 video', () => {
+  it('renders Hero with full-width official chockieganache-hero.mp4 video and Homemade messaging', () => {
     wrap(<Hero />);
     const video = screen.getByLabelText(/Chockie Ganache official hero banner video/i);
     const source = video.querySelector('source');
     expect(source).toHaveAttribute('src', '/videos/chockieganache-hero.mp4');
     expect(video.className).toContain('w-full');
-    expect(video.className).toContain('h-auto');
-    expect(video.className).toContain('block');
+    expect(screen.getByText(/Homemade in Bangalore/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Handmade/i)).not.toBeInTheDocument();
   });
 
   it('omits enquiry form from Home page and includes it with map on Contact page', () => {
@@ -70,39 +71,50 @@ describe('Header & Footer', () => {
   });
 });
 
-describe('ProductCard & Shop Page', () => {
+describe('Category Sidebars on Cakes, Chocolates & Brownies Pages', () => {
   beforeEach(() => {
     localStorage.clear();
   });
 
-  it('renders ProductCard without any prices and adds to cart', () => {
+  it('filters Cakes via left-side category sidebar and search without reload', () => {
+    wrap(<Cakes />);
+    const totalCakes = products.filter((p) => p.category === 'cakes').length;
+    expect(
+      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${totalCakes} products`)
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Cream & Berry Cakes/i }));
+    expect(
+      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === 'Showing 2 products')
+    ).toBeInTheDocument();
+    expect(screen.getByText('Red Velvet Cream Cake')).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('Search products'), { target: { value: 'White Forest' } });
+    expect(
+      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === 'Showing 1 products')
+    ).toBeInTheDocument();
+  });
+
+  it('filters Chocolates & Fudges via left-side category sidebar', () => {
+    wrap(<Chocolates />);
+    fireEvent.click(screen.getByRole('button', { name: /Chocolate Fudges/i }));
+    expect(screen.getByText('Almond Fudge')).toBeInTheDocument();
+    expect(screen.queryByText('Blueberry Chocolate')).not.toBeInTheDocument();
+  });
+
+  it('filters Brownies via left-side category sidebar', () => {
+    wrap(<Brownies />);
+    fireEvent.click(screen.getByRole('button', { name: /Roasted Nut Brownies/i }));
+    expect(screen.getByText('Roasted Nut Chocolate Brownie')).toBeInTheDocument();
+  });
+
+  it('renders ProductCard without prices and adds to cart', () => {
     wrap(<ProductCard product={products.find((p) => p.id === 'choc-blueberry')} />);
     expect(screen.getByText('Blueberry Chocolate')).toBeInTheDocument();
     expect(screen.queryByText(/₹|Rs\./i)).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Add to Cart/i }));
     expect(screen.getByRole('button', { name: /Added/i })).toBeInTheDocument();
-  });
-
-  it('filters by left-side category, search, and sorting on Shop page', () => {
-    wrap(<Shop />);
-    expect(
-      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${products.length} products`)
-    ).toBeInTheDocument();
-
-    // Select Cakes in sidebar
-    fireEvent.click(screen.getByRole('button', { name: /Cakes/i }));
-    const cakeCount = products.filter((p) => p.category === 'cakes').length;
-    expect(
-      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${cakeCount} products`)
-    ).toBeInTheDocument();
-
-    // Search within Cakes
-    fireEvent.change(screen.getByLabelText('Search products'), { target: { value: 'Red Velvet' } });
-    expect(
-      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === 'Showing 1 products')
-    ).toBeInTheDocument();
-    expect(screen.getByText('Red Velvet Cream Cake')).toBeInTheDocument();
   });
 });
 
@@ -146,7 +158,6 @@ describe('Floating Chatbots', () => {
       expect(screen.getByText(/Would you like to explore our chocolates/i)).toBeInTheDocument();
     });
 
-    // Follow-up when backend is unconfigured
     fireEvent.change(screen.getByLabelText('Type your message'), { target: { value: 'Do you have cakes?' } });
     fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
 
@@ -163,11 +174,9 @@ describe('ContactForm Validation & Submission', () => {
   it('validates fields and handles both backend failure and success', async () => {
     wrap(<ContactForm />);
 
-    // Empty submit
     fireEvent.click(screen.getByRole('button', { name: /Send Enquiry/i }));
     expect(screen.getByRole('status')).toHaveTextContent(/fill in all required fields/i);
 
-    // Invalid email
     fireEvent.change(screen.getByPlaceholderText('Your full name'), { target: { value: 'Ananya' } });
     fireEvent.change(screen.getByPlaceholderText('+91 9XXXXXXXXX'), { target: { value: '9876543210' } });
     fireEvent.change(screen.getByPlaceholderText('you@example.com'), { target: { value: 'bad-email' } });
@@ -175,7 +184,6 @@ describe('ContactForm Validation & Submission', () => {
     fireEvent.click(screen.getByRole('button', { name: /Send Enquiry/i }));
     expect(screen.getByRole('status')).toHaveTextContent(/valid email address/i);
 
-    // Backend failure
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
       ok: false,
       json: async () => ({ ok: false, message: 'Server mail delivery failed.' })
@@ -187,7 +195,6 @@ describe('ContactForm Validation & Submission', () => {
       expect(screen.getByRole('status')).toHaveTextContent(/Server mail delivery failed/i);
     });
 
-    // Backend success
     fetchMock.mockResolvedValueOnce({
       ok: true,
       json: async () => ({ ok: true, message: 'Thank you! Your enquiry has been sent.' })

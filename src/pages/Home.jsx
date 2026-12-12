@@ -170,7 +170,7 @@ export default function Home() {
                 Explore Brownies
               </Link>
               <Link
-                to="/shop?category=fudges"
+                to="/chocolates?sub=fudges"
                 className="px-6 py-3 rounded-sm border border-choc-dark text-choc-dark text-xs font-semibold uppercase tracking-wider hover:bg-choc-dark hover:text-choc-cream transition-colors"
               >
                 Shop Fudges
@@ -249,7 +249,7 @@ export default function Home() {
             “We aim to inspire chocolate lovers by making indulgence an experience crafted with ethical sourcing, homemade care, and timeless flavour.”
           </p>
           <Link
-            to="/shop"
+            to="/chocolates"
             className="inline-block px-7 py-3.5 rounded-sm bg-choc-gold text-choc-dark text-xs font-semibold uppercase tracking-wider hover:bg-choc-gold-light transition-colors"
           >
             Explore the Full Catalogue

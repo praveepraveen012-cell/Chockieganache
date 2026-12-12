@@ -59,7 +59,7 @@ VERIFIED WEBSITE & CATALOGUE FACTS:
   1. Cakes (/cakes): Classic Dark Chocolate Ganache Cake, Choco-Chip Chocolate Truffle Cake, White Forest Celebration Cake, Red Velvet Cream Cake, Square Chocolate Ganache Cake, Pink Rosette Doll Cake.
   2. Chocolates (/chocolates): Classic Milk Chocolate, Classic Dark Chocolate, Classic White Chocolate, Assorted Chocolate Collection, Almond Crunch Chocolate, Blueberry Chocolate, Cranberry Chocolate, Dark Almond Crunch, Dark Nut Chocolate, Fruit & Nut Chocolate.
   3. Brownies (/brownies): Roasted Nut Chocolate Brownie, Assorted Brownie Gift Packs.
-  4. Chocolate Fudges (/shop?category=fudges): Almond Fudge, Walnut Fudge, Double Fudge, Classic Chocolate Fudge.
+  4. Chocolate Fudges (/chocolates?sub=fudges): Almond Fudge, Walnut Fudge, Double Fudge, Classic Chocolate Fudge.
 - Ordering Workflow: Customers browse products, select variations/quantities, add items to their Shopping Cart, enter customer details (name, mobile, delivery/pickup preference, preferred date), and click "Proceed to WhatsApp Order" to send their enquiry directly to WhatsApp (+91-9035405857). Orders are confirmed only after the team responds.
 - Contact & Location (/contact): Balaji Layout, Tata Nagar Circle, Bangalore - 560094. Phone/WhatsApp: +91-9035405857. Emails: Info@chockieganache.com, chockieganachecg@gmail.com. Map and Get Directions are on the Contact Us page.
 - Delivery Policy (/terms): Orders process in 1–2 business days (after 3:00 PM processes next business day). Standard shipping 3–5 business days; Express 1–2 business days; Same-Day Delivery in Bangalore for orders before 12:00 PM. Insulated packaging used in warmer months.

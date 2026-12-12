@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -8,7 +8,6 @@ import WhatsAppFloat from './components/WhatsAppFloat';
 import HelperChatbot from './components/HelperChatbot';
 
 import Home from './pages/Home';
-import Shop from './pages/Shop';
 import Cakes from './pages/Cakes';
 import Chocolates from './pages/Chocolates';
 import Brownies from './pages/Brownies';
@@ -28,7 +27,6 @@ export default function App() {
           <main className="flex-1">
             <Routes>
               <Route path="/" element={<Home />} />
-              <Route path="/shop" element={<Shop />} />
               <Route path="/cakes" element={<Cakes />} />
               <Route path="/chocolates" element={<Chocolates />} />
               <Route path="/brownies" element={<Brownies />} />
@@ -38,7 +36,7 @@ export default function App() {
               <Route path="/cart" element={<Cart />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/terms" element={<Terms />} />
-              <Route path="*" element={<Home />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>
           <Footer />

@@ -64,6 +64,17 @@
   }
 }
 
+@keyframes categoryFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .whatsapp-pulse {
   animation: subtlePulse 2.4s infinite;
 }
@@ -73,7 +84,7 @@
 }
 
 .hero-entrance {
-  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hero-video-fade {
@@ -81,7 +92,11 @@
 }
 
 .drawer-slide-in {
-  animation: slideInRight 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: slideInRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.category-switch-fade {
+  animation: categoryFade 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .reveal-section {
@@ -100,7 +115,8 @@
   .chatbot-float,
   .hero-entrance,
   .hero-video-fade,
-  .drawer-slide-in {
+  .drawer-slide-in,
+  .category-switch-fade {
     animation: none !important;
   }
   .reveal-section {
