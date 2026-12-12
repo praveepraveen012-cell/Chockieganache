@@ -35,15 +35,15 @@ export default function ProductDetails() {
 
   return (
     <>
-      <section className="py-12 bg-transparent">
+      <section className="py-12 bg-choc-cream">
         <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
-          <div className="text-xs text-choc-cream/90 mb-6">
+          <div className="text-xs text-choc-muted mb-6">
             <Link to="/" className="hover:underline">Home</Link> &rsaquo;{' '}
             <Link to={`/${product.category === 'fudges' ? 'chocolates?sub=fudges' : product.category}`} className="hover:underline">{product.categoryLabel}</Link> &rsaquo;{' '}
-            <span className="text-white font-medium">{product.name}</span>
+            <span className="text-choc-dark font-medium">{product.name}</span>
           </div>
 
-          <div className="bg-choc-cream/95 rounded-md p-6 sm:p-10 shadow-xl grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
             {/* Gallery */}
             <div>
               <div className="rounded-md overflow-hidden border border-choc-rich/15 bg-white aspect-[4/3]">
@@ -159,7 +159,7 @@ export default function ProductDetails() {
       </section>
 
       {related.length > 0 && (
-        <section className="py-12 bg-transparent">
+        <section className="py-12 bg-choc-ivory">
           <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
             <h2 className="font-display text-2xl sm:text-3xl font-semibold text-choc-dark mb-8">
               Related Creations

@@ -99,7 +99,7 @@ export default function CategoryListingLayout({
 
   return (
     <>
-      <section className="bg-transparent text-choc-cream py-12 text-center border-b border-white/15">
+      <section className="bg-choc-dark text-choc-cream py-12 text-center border-b-2 border-choc-gold">
         <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-light mb-2">
             {eyebrow}
@@ -113,7 +113,7 @@ export default function CategoryListingLayout({
         </div>
       </section>
 
-      <section className="py-12 bg-transparent">
+      <section className="py-12 bg-choc-cream">
         <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
           <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-8 items-start">
             {/* Desktop Left Category Sidebar */}
@@ -139,8 +139,8 @@ export default function CategoryListingLayout({
                     <SlidersHorizontal className="w-4 h-4 text-choc-gold-light" />
                     Filter Categories
                   </button>
-                  <span className="text-[14px] text-choc-cream">
-                    Showing <strong className="text-white">{filtered.length}</strong> products
+                  <span className="text-[14px] text-choc-muted">
+                    Showing <strong className="text-choc-dark">{filtered.length}</strong> products
                   </span>
                 </div>
 

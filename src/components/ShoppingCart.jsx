@@ -111,7 +111,7 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
     <div className={compact ? 'space-y-6' : 'grid grid-cols-1 lg:grid-cols-12 gap-8 items-start'}>
       {/* Cart Items List */}
       <div className={compact ? 'space-y-4' : 'lg:col-span-7 space-y-4'}>
-        <div className="flex items-center justify-between px-4 py-3 bg-choc-cream/95 rounded-md border border-choc-rich/15">
+        <div className="flex items-center justify-between pb-3 border-b border-choc-rich/15">
           <h3 className="font-display text-lg font-semibold text-choc-dark">
             Selected Items ({cartItems.reduce((s, i) => s + i.qty, 0)})
           </h3>
