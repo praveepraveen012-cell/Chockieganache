@@ -6,7 +6,7 @@ import { assetUrl } from '../utils/assetUrl';
 export default function About() {
   return (
     <>
-      <section className="bg-berry-secondary text-choc-cream py-12 text-center border-b-2 border-choc-gold">
+      <section className="bg-transparent text-choc-cream py-12 text-center border-b border-white/15">
         <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-light mb-2">
             Our Story
@@ -20,9 +20,9 @@ export default function About() {
         </div>
       </section>
 
-      <section className="py-14 bg-choc-cream">
+      <section className="py-14 bg-transparent">
         <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          <div className="rounded-md overflow-hidden shadow-lg aspect-[4/3]">
+          <div className="rounded-md overflow-hidden shadow-lg aspect-[4/3] border border-white/20">
             <img
               src={assetUrl('/images/chocolates-fudge.jpg')}
               alt="Homemade Chockie Ganache chocolates and fudge"
@@ -31,21 +31,21 @@ export default function About() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-dark mb-2">
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-light mb-2">
               Homemade Craft &middot; Est. {siteConfig.establishedYear}
             </p>
-            <h2 className="font-display text-[28px] sm:text-[38px] font-semibold text-choc-dark mb-4 leading-tight">
+            <h2 className="font-display text-[28px] sm:text-[38px] font-semibold text-white mb-4 leading-tight">
               Every Chocolate Is Made With Prior Care
             </h2>
-            <p className="text-[16px] sm:text-[17px] text-choc-muted mb-4 leading-relaxed">
+            <p className="text-[16px] sm:text-[17px] text-choc-cream/95 mb-4 leading-relaxed">
               The mass production of Chockie Ganache chocolates began in {siteConfig.establishedYear} in Bangalore. Even as our collections grew to include signature celebration cakes, roasted nut brownies, and chocolate fudges, our core principle remained unchanged: every chocolate is made with prior care and homemade warmth.
             </p>
-            <p className="text-[16px] sm:text-[17px] text-choc-muted mb-7 leading-relaxed">
+            <p className="text-[16px] sm:text-[17px] text-choc-cream/90 mb-7 leading-relaxed">
               Whether you are gifting a box of Cranberry Chocolate or celebrating a milestone with a Dark Chocolate Ganache Cake, we strive to deliver a memorable experience in every bite.
             </p>
             <Link
               to="/chocolates"
-              className="inline-block px-7 py-3.5 rounded-sm bg-choc-dark text-choc-cream text-[14px] sm:text-[15px] font-semibold uppercase tracking-wider hover:bg-choc-cocoa transition-colors"
+              className="inline-block px-7 py-3.5 rounded-sm bg-choc-dark text-choc-cream text-[14px] sm:text-[15px] font-semibold uppercase tracking-wider hover:bg-choc-cocoa transition-colors shadow-md"
             >
               Explore Our Collection
             </Link>
@@ -53,7 +53,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="py-14 bg-choc-ivory">
+      <section className="py-14 bg-transparent">
         <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4 grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="bg-white border border-choc-rich/15 rounded-md p-8">
             <p className="text-xs font-semibold uppercase tracking-widest text-choc-gold-dark mb-2">Our Mission</p>

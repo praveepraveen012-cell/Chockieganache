@@ -5,8 +5,8 @@ import { assetUrl } from '../utils/assetUrl';
 
 export default function Hero() {
   return (
-    <section className="w-full bg-berry-primary text-choc-cream overflow-hidden">
-      {/* Full-Width Video with Balanced Height */}
+    <section className="w-full bg-transparent text-choc-cream overflow-hidden">
+      {/* Full-Width Video */}
       <div className="w-full hero-video-fade">
         <video
           className="w-full max-h-[50vh] sm:max-h-[56vh] lg:max-h-[60vh] object-cover object-center block"
@@ -22,14 +22,14 @@ export default function Hero() {
         </video>
       </div>
 
-      {/* Strawberry Burgundy-to-Rose Hero Headline & CTA Band */}
-      <div className="border-t border-choc-gold/35 bg-berry-secondary">
-        <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4 py-7 lg:py-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 hero-entrance">
+      {/* Hero Headline & CTA Band Flowing on the Continuous Gradient */}
+      <div className="border-t border-white/20">
+        <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4 py-8 lg:py-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 hero-entrance">
           <div className="max-w-3xl">
             <p className="text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-choc-gold-light mb-2">
               Homemade in Bangalore &middot; Since {siteConfig.establishedYear}
             </p>
-            <h1 className="font-display text-[30px] sm:text-[42px] lg:text-[48px] font-bold text-white leading-[1.14] mb-2.5 drop-shadow-xs">
+            <h1 className="font-display text-[30px] sm:text-[42px] lg:text-[48px] font-bold text-white leading-[1.14] mb-2.5">
               Every Bite, A Little Moment of Magic.
             </h1>
             <p className="text-[15px] sm:text-[17px] text-choc-cream/95 leading-relaxed">
@@ -40,13 +40,13 @@ export default function Hero() {
           <div className="flex flex-wrap gap-3.5 shrink-0">
             <Link
               to="/chocolates"
-              className="px-7 py-3.5 rounded-sm bg-choc-gold text-[#351923] text-[14px] sm:text-[15px] font-semibold tracking-wider uppercase hover:bg-choc-gold-light hover:-translate-y-0.5 transition-all duration-300 shadow-lg"
+              className="px-7 py-3.5 rounded-sm bg-choc-dark text-choc-cream text-[14px] sm:text-[15px] font-semibold tracking-wider uppercase hover:bg-choc-cocoa hover:-translate-y-0.5 transition-all duration-300 shadow-lg border border-choc-gold/40"
             >
               Shop Now
             </Link>
             <a
               href="#categories"
-              className="px-7 py-3.5 rounded-sm border border-choc-cream/80 text-white text-[14px] sm:text-[15px] font-semibold tracking-wider uppercase hover:bg-choc-cream hover:text-choc-dark hover:-translate-y-0.5 transition-all duration-300"
+              className="px-7 py-3.5 rounded-sm border border-choc-cream/85 text-white text-[14px] sm:text-[15px] font-semibold tracking-wider uppercase hover:bg-choc-cream hover:text-choc-dark hover:-translate-y-0.5 transition-all duration-300"
             >
               Explore Our Collection
             </a>

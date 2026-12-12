@@ -5,16 +5,16 @@ import { assetUrl } from '../utils/assetUrl';
 
 export default function CategorySection() {
   return (
-    <section id="categories" className="py-14 lg:py-16 bg-choc-ivory">
+    <section id="categories" className="py-14 lg:py-16 bg-transparent">
       <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-dark mb-2">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-light mb-2">
             Curated Collections
           </p>
-          <h2 className="font-display text-[28px] sm:text-[36px] font-semibold text-choc-dark mb-3">
+          <h2 className="font-display text-[28px] sm:text-[36px] font-semibold text-white mb-3">
             Shop by Category
           </h2>
-          <p className="text-[15px] sm:text-[17px] text-choc-muted">
+          <p className="text-[15px] sm:text-[17px] text-choc-cream/90">
             Explore our four signature worlds—celebration cakes, homemade chocolates, fudgy brownies, and rich chocolate fudges.
           </p>
         </div>

@@ -5,17 +5,18 @@ export default {
     extend: {
       colors: {
         choc: {
-          dark: '#7F1B46',        // Primary Deep Strawberry Burgundy
-          cocoa: '#A94D69',       // Secondary Berry Rose
-          rich: '#351923',        // Dark Text / Borders
-          cream: '#FFF5EC',       // Warm Ivory
-          ivory: '#F5DDD4',       // Soft Blush Tint
-          blush: '#E8C6B9',       // Soft Blush
-          dusty: '#D99F98',       // Light Dusty Strawberry Pink
+          dark: '#351A16',        // Restored Dark Chocolate Brown
+          cocoa: '#4A241E',       // Deep Cocoa
+          rich: '#633A2B',        // Rich Brown
+          cream: '#FFF8EF',       // Warm Cream
+          ivory: '#F7EFE4',       // Ivory
           gold: '#C6A15B',        // Champagne Gold
-          'gold-light': '#E7CC92',
+          'gold-light': '#DEC084',
           'gold-dark': '#9A7432',
-          muted: '#6B4350'
+          muted: '#5C3A31',
+          berry: '#86234F',       // Deep Strawberry Pink
+          rose: '#B85D78',        // Rose Pink
+          blush: '#E5A6A0'        // Soft Blush Pink
         }
       },
       fontFamily: {

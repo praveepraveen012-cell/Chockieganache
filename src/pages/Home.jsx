@@ -47,9 +47,9 @@ export default function Home() {
       <Hero />
 
       {/* Brand Introduction */}
-      <section className="py-14 lg:py-16 bg-choc-cream">
+      <section className="py-14 lg:py-16 bg-transparent">
         <RevealSection className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          <div className="rounded-md overflow-hidden shadow-lg aspect-[4/3]">
+          <div className="rounded-md overflow-hidden shadow-lg aspect-[4/3] border border-white/20">
             <img
               src={assetUrl('/images/chocolates-fudge.jpg')}
               alt="Homemade Chockie Ganache chocolates and fudge"
@@ -59,21 +59,21 @@ export default function Home() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-dark mb-2">
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-light mb-2">
               Our Story &middot; Est. {siteConfig.establishedYear}
             </p>
-            <h2 className="font-display text-[28px] sm:text-[36px] lg:text-[40px] font-semibold text-choc-dark mb-4 leading-tight">
+            <h2 className="font-display text-[28px] sm:text-[36px] lg:text-[40px] font-semibold text-white mb-4 leading-tight">
               Silky Smooth Perfection, Crafted with Prior Care
             </h2>
-            <p className="text-[15px] sm:text-[17px] text-choc-muted mb-4 leading-relaxed">
+            <p className="text-[15px] sm:text-[17px] text-choc-cream/95 mb-4 leading-relaxed">
               Chockie Ganache began its mass production journey in {siteConfig.establishedYear} in Bangalore with a heartfelt commitment: to create high-quality, delicious chocolate that brings joy to people’s lives.
             </p>
-            <p className="text-[15px] sm:text-[17px] text-choc-muted mb-7 leading-relaxed">
+            <p className="text-[15px] sm:text-[17px] text-choc-cream/90 mb-7 leading-relaxed">
               From timeless plain milk, dark, and white chocolates to celebratory ganache cakes, roasted nut brownies, and slow-crafted fudges, every creation is homemade with ethically sourced ingredients and sustainable practices.
             </p>
             <Link
               to="/about"
-              className="inline-block px-7 py-3.5 rounded-sm bg-choc-dark text-choc-cream text-[14px] sm:text-[15px] font-semibold uppercase tracking-wider hover:bg-choc-cocoa transition-colors"
+              className="inline-block px-7 py-3.5 rounded-sm bg-choc-dark text-choc-cream text-[14px] sm:text-[15px] font-semibold uppercase tracking-wider hover:bg-choc-cocoa transition-colors shadow-md border border-choc-gold/35"
             >
               Discover Our Story
             </Link>
@@ -84,23 +84,23 @@ export default function Home() {
       <CategorySection />
 
       {/* Signature Cake Collection */}
-      <section className="py-14 lg:py-16 bg-white">
+      <section className="py-14 lg:py-16 bg-transparent">
         <RevealSection className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
-              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-dark mb-2">
+              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-light mb-2">
                 Patisserie &amp; Celebrations
               </p>
-              <h2 className="font-display text-[28px] sm:text-[36px] font-semibold text-choc-dark mb-2">
+              <h2 className="font-display text-[28px] sm:text-[36px] font-semibold text-white mb-2">
                 Signature Cake Collection
               </h2>
-              <p className="text-[15px] sm:text-[17px] text-choc-muted max-w-xl">
+              <p className="text-[15px] sm:text-[17px] text-choc-cream/90 max-w-xl">
                 Handcrafted celebration cakes across rich chocolate ganache, classic White Forest, Red Velvet, and bespoke party themes.
               </p>
             </div>
             <Link
               to="/cakes"
-              className="px-6 py-2.5 rounded-sm border border-choc-dark text-choc-dark text-xs font-semibold uppercase tracking-wider hover:bg-choc-dark hover:text-choc-cream transition-colors"
+              className="px-6 py-2.5 rounded-sm bg-choc-dark text-choc-cream text-xs font-semibold uppercase tracking-wider hover:bg-choc-cocoa transition-colors border border-choc-gold/35"
             >
               View All Cakes
             </Link>
@@ -110,37 +110,37 @@ export default function Home() {
         </RevealSection>
       </section>
 
-      {/* Artisanal Chocolate Collection (Strawberry Burgundy-to-Dusty-Pink Gradient) */}
-      <section className="py-14 lg:py-16 bg-berry-primary text-choc-cream">
+      {/* Artisanal Chocolate Collection */}
+      <section className="py-14 lg:py-16 bg-transparent">
         <RevealSection className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
               <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-light mb-2">
                 A Chocolate Lover’s Paradise
               </p>
-              <h2 className="font-display text-[28px] sm:text-[36px] font-semibold text-choc-cream mb-2">
+              <h2 className="font-display text-[28px] sm:text-[36px] font-semibold text-white mb-2">
                 Artisanal Chocolate Collection
               </h2>
-              <p className="text-[15px] sm:text-[17px] text-choc-cream/85 max-w-xl">
+              <p className="text-[15px] sm:text-[17px] text-choc-cream/90 max-w-xl">
                 Explore timeless classics, bold dark treats, fruity infusions, and creamy milk creations.
               </p>
             </div>
             <Link
               to="/chocolates"
-              className="px-6 py-2.5 rounded-sm bg-choc-gold text-choc-dark text-xs font-semibold uppercase tracking-wider hover:bg-choc-gold-light transition-colors"
+              className="px-6 py-2.5 rounded-sm bg-choc-dark text-choc-cream text-xs font-semibold uppercase tracking-wider hover:bg-choc-cocoa transition-colors border border-choc-gold/35"
             >
               Explore All Chocolates
             </Link>
           </div>
 
-          <ProductGrid items={featuredChocs} dark columns={4} />
+          <ProductGrid items={featuredChocs} columns={4} />
         </RevealSection>
       </section>
 
-      {/* Brownies & Fudges Showcase (Ivory-to-Blush Gradient) */}
-      <section className="py-14 lg:py-16 bg-ivory-blush">
+      {/* Brownies & Fudges Showcase */}
+      <section className="py-14 lg:py-16 bg-transparent">
         <RevealSection className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          <div className="rounded-md overflow-hidden shadow-lg aspect-[4/3]">
+          <div className="rounded-md overflow-hidden shadow-lg aspect-[4/3] border border-choc-dark/15">
             <img
               src={assetUrl('/images/brownie-almond.jpg')}
               alt="Stacked almond-topped Chockie Ganache chocolate brownies"
@@ -150,16 +150,16 @@ export default function Home() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-dark mb-2">
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-dark mb-2">
               Baked &amp; Slow-Crafted
             </p>
             <h2 className="font-display text-[28px] sm:text-[36px] font-semibold text-choc-dark mb-4 leading-tight">
               Fudgy Brownies &amp; Homemade Chocolate Fudges
             </h2>
-            <p className="text-[15px] sm:text-[17px] text-choc-muted mb-4 leading-relaxed">
+            <p className="text-[15px] sm:text-[17px] text-choc-dark/90 mb-4 leading-relaxed">
               From freshly baked chocolate brownies topped with roasted cashews and almonds to our signature Almond, Walnut, Double, and Classic Chocolate Fudges, every batch is crafted for deep cocoa satisfaction.
             </p>
-            <p className="text-[15px] sm:text-[17px] text-choc-muted mb-7 leading-relaxed">
+            <p className="text-[15px] sm:text-[17px] text-choc-dark/85 mb-7 leading-relaxed">
               Available as single treats, family boxes, and hygienically sealed Chockie Ganache packs for corporate and festive gifting.
             </p>
             <div className="flex flex-wrap gap-3">
@@ -181,23 +181,23 @@ export default function Home() {
       </section>
 
       {/* Special Occasions & Gifting */}
-      <section className="py-14 lg:py-16 bg-white">
+      <section className="py-14 lg:py-16 bg-transparent">
         <RevealSection className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
-              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-dark mb-2">
+              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-dark mb-2">
                 Celebrate Every Milestone
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-choc-dark mb-2">
+              <h2 className="font-display text-[28px] sm:text-[36px] font-semibold text-choc-dark mb-2">
                 Special Occasions &amp; Gifting
               </h2>
-              <p className="text-sm text-choc-muted">
+              <p className="text-[15px] sm:text-[17px] text-choc-dark/85">
                 Make birthdays, anniversaries, weddings, festivals, and corporate events unforgettable.
               </p>
             </div>
             <Link
               to="/contact"
-              className="px-6 py-2.5 rounded-sm border border-choc-dark text-choc-dark text-xs font-semibold uppercase tracking-wider hover:bg-choc-dark hover:text-choc-cream transition-colors"
+              className="px-6 py-2.5 rounded-sm bg-choc-dark text-choc-cream text-xs font-semibold uppercase tracking-wider hover:bg-choc-cocoa transition-colors"
             >
               Enquire for Bulk &amp; Custom Orders
             </Link>
@@ -209,7 +209,7 @@ export default function Home() {
               { img: '/images/choc-white-molded-tray.jpg', title: 'Weddings & Festivals', desc: 'Elegant floral and heart-molded chocolates curated for festive hampers and wedding favours.' },
               { img: '/images/brownie-assorted-packs.jpg', title: 'Corporate Gifting', desc: 'Individually sealed brownie and chocolate packs with custom box options upon request.' }
             ].map((o) => (
-              <div key={o.title} className="group relative aspect-[4/3] rounded-md overflow-hidden flex items-end">
+              <div key={o.title} className="group relative aspect-[4/3] rounded-md overflow-hidden flex items-end shadow-md">
                 <img
                   src={assetUrl(o.img)}
                   alt={o.title}
@@ -219,12 +219,12 @@ export default function Home() {
                 <div
                   className="absolute inset-0"
                   style={{
-                    background: 'linear-gradient(180deg, rgba(53,26,22,0.08) 30%, rgba(32,13,10,0.88) 100%)'
+                    background: 'linear-gradient(180deg, rgba(53,26,22,0.08) 30%, rgba(53,26,22,0.88) 100%)'
                   }}
                 />
                 <div className="relative z-10 p-6 text-choc-cream">
                   <h3 className="font-display text-xl font-semibold text-choc-cream mb-1">{o.title}</h3>
-                  <p className="text-xs text-choc-cream/85">{o.desc}</p>
+                  <p className="text-xs text-choc-cream/90">{o.desc}</p>
                 </div>
               </div>
             ))}
@@ -237,10 +237,7 @@ export default function Home() {
         className="relative py-20 bg-cover bg-center text-center text-choc-cream"
         style={{ backgroundImage: `url('${assetUrl('/images/hero-truffles-banner.jpg')}')` }}
       >
-        <div
-          className="absolute inset-0"
-          style={{ background: 'linear-gradient(135deg, rgba(127,27,70,0.86) 0%, rgba(169,77,105,0.78) 60%, rgba(217,159,152,0.72) 100%)' }}
-        />
+        <div className="absolute inset-0 bg-choc-dark/70" />
         <div className="relative z-10 w-[94%] max-w-3xl mx-auto px-2 sm:px-4">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-light mb-2">
             Our Vision
@@ -248,7 +245,7 @@ export default function Home() {
           <h2 className="font-display text-3xl sm:text-5xl font-semibold text-choc-cream mb-4">
             Indulgence That Is Both Pleasurable &amp; Meaningful
           </h2>
-          <p className="text-sm sm:text-base text-choc-cream/85 mb-8 leading-relaxed">
+          <p className="text-sm sm:text-base text-choc-cream/90 mb-8 leading-relaxed">
             “We aim to inspire chocolate lovers by making indulgence an experience crafted with ethical sourcing, homemade care, and timeless flavour.”
           </p>
           <Link

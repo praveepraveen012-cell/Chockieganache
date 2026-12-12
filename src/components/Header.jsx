@@ -28,19 +28,19 @@ export default function Header() {
   const navLinkClass = ({ isActive }) =>
     `text-[16px] xl:text-[17px] font-medium transition-colors py-1.5 whitespace-nowrap ${
       isActive
-        ? 'text-choc-gold-dark font-semibold border-b-2 border-choc-gold'
-        : 'text-choc-dark hover:text-choc-gold-dark'
+        ? 'text-choc-gold-light font-semibold border-b-2 border-choc-gold-light'
+        : 'text-choc-cream hover:text-choc-gold-light'
     }`;
 
   return (
     <>
-      <div className="bg-choc-dark text-choc-cream text-xs sm:text-[13px] tracking-wide py-2 px-4 text-center border-b border-choc-gold/30">
+      <div className="bg-[#731C43]/90 text-choc-cream text-xs sm:text-[13px] tracking-wide py-2 px-4 text-center border-b border-white/15">
         Homemade Chocolates, Cakes, Brownies &amp; Fudges
         <span className="hidden sm:inline"> &middot; Custom &amp; Bulk Gifting Orders &middot; WhatsApp: <span className="text-choc-gold-light font-medium">{siteConfig.phoneDisplay}</span></span>
       </div>
 
       <header
-        className={`sticky top-0 z-40 bg-choc-cream border-b border-choc-rich/15 transition-shadow duration-300 ${
+        className={`sticky top-0 z-40 bg-[#86234F]/88 backdrop-blur-md border-b border-white/15 transition-shadow duration-300 ${
           scrolled ? 'shadow-md' : ''
         }`}
       >
@@ -52,10 +52,10 @@ export default function Header() {
               className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-choc-gold shadow-sm shrink-0"
             />
             <div className="flex flex-col min-w-0">
-              <span className="font-display text-lg sm:text-2xl font-bold text-choc-dark leading-tight truncate">
+              <span className="font-display text-lg sm:text-2xl font-bold text-choc-cream leading-tight truncate">
                 {siteConfig.brandName}
               </span>
-              <span className="text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-choc-gold-dark truncate">
+              <span className="text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-choc-gold-light truncate">
                 {siteConfig.tagline}
               </span>
             </div>
@@ -86,7 +86,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="lg:hidden p-2 rounded-sm text-choc-dark hover:bg-choc-ivory transition-colors"
+              className="lg:hidden p-2 rounded-sm text-choc-cream hover:bg-white/10 transition-colors"
               aria-label="Toggle Menu"
               aria-expanded={mobileOpen}
             >
@@ -97,7 +97,7 @@ export default function Header() {
 
         {/* Clean Mobile Menu */}
         <div
-          className={`lg:hidden overflow-hidden transition-all duration-300 bg-choc-cream border-t border-choc-rich/15 ${
+          className={`lg:hidden overflow-hidden transition-all duration-300 bg-[#86234F]/95 border-t border-white/15 ${
             mobileOpen ? 'max-h-[480px] opacity-100' : 'max-h-0 opacity-0 border-t-0'
           }`}
         >
@@ -107,7 +107,7 @@ export default function Header() {
                 key={item.to}
                 to={item.to}
                 onClick={() => setMobileOpen(false)}
-                className="block py-2.5 px-2 text-[15px] sm:text-[16px] font-medium text-choc-dark hover:bg-choc-ivory rounded-sm transition-colors"
+                className="block py-2.5 px-2 text-[15px] sm:text-[16px] font-medium text-choc-cream hover:bg-white/10 rounded-sm transition-colors"
               >
                 {item.label}
               </Link>
@@ -115,7 +115,7 @@ export default function Header() {
             <Link
               to="/cart"
               onClick={() => setMobileOpen(false)}
-              className="block py-2.5 px-2 text-[15px] sm:text-[16px] font-semibold text-choc-gold-dark hover:bg-choc-ivory rounded-sm transition-colors"
+              className="block py-2.5 px-2 text-[15px] sm:text-[16px] font-semibold text-choc-gold-light hover:bg-white/10 rounded-sm transition-colors"
             >
               Cart ({totalCount})
             </Link>

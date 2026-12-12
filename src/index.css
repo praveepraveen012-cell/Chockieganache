@@ -3,19 +3,14 @@
 @tailwind utilities;
 
 :root {
-  --cg-burgundy: #7F1B46;
-  --cg-berry-rose: #A94D69;
-  --cg-dusty-pink: #D99F98;
-  --cg-ivory: #FFF5EC;
-  --cg-blush: #E8C6B9;
+  --cg-strawberry-deep: #86234F;
+  --cg-rose-pink: #B85D78;
+  --cg-blush-pink: #E5A6A0;
+  --cg-choc-dark: #351A16;
+  --cg-choc-cocoa: #4A241E;
+  --cg-choc-rich: #633A2B;
+  --cg-cream: #FFF8EF;
   --cg-gold: #C6A15B;
-  --cg-dark-text: #351923;
-  --cg-white: #FFFFFF;
-
-  --cg-gradient-primary: linear-gradient(180deg, #7F1B46 0%, #D99F98 100%);
-  --cg-gradient-secondary: linear-gradient(135deg, #7F1B46 0%, #A94D69 55%, #D99F98 100%);
-  --cg-gradient-footer: linear-gradient(180deg, #7F1B46 0%, #A94D69 100%);
-  --cg-gradient-blush: linear-gradient(180deg, #FFF5EC 0%, #E8C6B9 100%);
 }
 
 @layer base {
@@ -26,29 +21,14 @@
   }
   body {
     font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    color: var(--cg-dark-text);
-    background-color: var(--cg-ivory);
+    color: var(--cg-choc-dark);
+    background: linear-gradient(180deg, #86234F 0%, #B85D78 48%, #E5A6A0 100%);
+    min-height: 100vh;
     overflow-x: hidden;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Montserrat', sans-serif;
   }
-}
-
-.bg-berry-primary {
-  background: var(--cg-gradient-primary);
-}
-
-.bg-berry-secondary {
-  background: var(--cg-gradient-secondary);
-}
-
-.bg-berry-footer {
-  background: var(--cg-gradient-footer);
-}
-
-.bg-ivory-blush {
-  background: var(--cg-gradient-blush);
 }
 
 @keyframes subtlePulse {
