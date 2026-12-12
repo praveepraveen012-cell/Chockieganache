@@ -71,42 +71,57 @@ describe('Header, Hero, Pages & Footer', () => {
   });
 });
 
-describe('Category Sidebars on Cakes, Chocolates & Brownies Pages', () => {
+describe('Common 4-Category Sidebar on Cakes, Chocolates & Brownies Pages', () => {
   beforeEach(() => {
     localStorage.clear();
   });
 
-  it('filters Cakes via left-side category sidebar and search without reload', () => {
-    wrap(<Cakes />);
-    const totalCakes = products.filter((p) => p.category === 'cakes').length;
-    expect(
-      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${totalCakes} products`)
-    ).toBeInTheDocument();
+  it('displays exact 4 categories in order and filters dynamically on Cakes, Chocolates, and Brownies pages', () => {
+    const cakeCount = products.filter((p) => p.category === 'cakes').length;
+    const chocCount = products.filter((p) => p.category === 'chocolates').length;
+    const brownieCount = products.filter((p) => p.category === 'brownies').length;
+    const allThreeCount = cakeCount + chocCount + brownieCount;
 
-    fireEvent.click(screen.getByRole('button', { name: /Celebration/i }));
+    // 1. Cakes page
+    const { unmount } = wrap(<Cakes />);
+    const sidebar = screen.getByRole('complementary', { name: 'Category Filter' });
+    const labels = Array.from(sidebar.querySelectorAll('button span:first-child')).map((s) => s.textContent.trim());
+    expect(labels).toEqual(['All Products', 'Cakes', 'Chocolates', 'Brownies']);
     expect(
-      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === 'Showing 1 products')
+      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${cakeCount} products`)
     ).toBeInTheDocument();
-    expect(screen.getByText('Red Velvet Cream Cake')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /All Products/i }));
-    fireEvent.change(screen.getByLabelText('Search products'), { target: { value: 'White Forest' } });
     expect(
-      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === 'Showing 1 products')
+      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${allThreeCount} products`)
     ).toBeInTheDocument();
-  });
 
-  it('filters Chocolates & Fudges via left-side category sidebar', () => {
-    wrap(<Chocolates />);
-    fireEvent.click(screen.getByRole('button', { name: /Chocolate Fudges/i }));
-    expect(screen.getByText('Almond Fudge')).toBeInTheDocument();
-    expect(screen.queryByText('Blueberry Chocolate')).not.toBeInTheDocument();
-  });
+    fireEvent.click(screen.getByRole('button', { name: /^Brownies/i }));
+    expect(
+      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${brownieCount} products`)
+    ).toBeInTheDocument();
+    unmount();
 
-  it('filters Brownies via left-side category sidebar', () => {
+    // 2. Chocolates page
+    const chocRender = wrap(<Chocolates />);
+    expect(
+      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${chocCount} products`)
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /^Cakes/i }));
+    expect(
+      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${cakeCount} products`)
+    ).toBeInTheDocument();
+    chocRender.unmount();
+
+    // 3. Brownies page
     wrap(<Brownies />);
-    fireEvent.click(screen.getByRole('button', { name: /Freshly Baked/i }));
-    expect(screen.getByText('Roasted Nut Chocolate Brownie')).toBeInTheDocument();
+    expect(
+      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${brownieCount} products`)
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /^Chocolates/i }));
+    expect(
+      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${chocCount} products`)
+    ).toBeInTheDocument();
   });
 
   it('renders ProductCard without prices and adds to cart', () => {

@@ -1,41 +1,46 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { SlidersHorizontal, X } from 'lucide-react';
 import ProductGrid from './ProductGrid';
+import { products } from '../data/products';
+
+const COMMON_CATEGORIES = [
+  { id: 'all', label: 'All Products' },
+  { id: 'cakes', label: 'Cakes' },
+  { id: 'chocolates', label: 'Chocolates' },
+  { id: 'brownies', label: 'Brownies' }
+];
+
+const CATALOG_THREE_CATEGORIES = products.filter((p) =>
+  ['cakes', 'chocolates', 'brownies'].includes(p.category)
+);
 
 export default function CategoryListingLayout({
   eyebrow,
   title,
   subtitle,
-  items,
-  subcategories,
-  initialSub = 'all'
+  initialCategory = 'all'
 }) {
-  const [selectedSub, setSelectedSub] = useState(initialSub);
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('featured');
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
   useEffect(() => {
-    setSelectedSub(initialSub || 'all');
-  }, [initialSub]);
+    setSelectedCategory(initialCategory || 'all');
+  }, [initialCategory]);
 
   const counts = useMemo(() => {
-    const map = { all: items.length };
-    for (const sub of subcategories) {
-      if (sub.id !== 'all') {
-        map[sub.id] = items.filter(sub.filter).length;
-      }
+    const map = { all: CATALOG_THREE_CATEGORIES.length, cakes: 0, chocolates: 0, brownies: 0 };
+    for (const p of CATALOG_THREE_CATEGORIES) {
+      map[p.category] = (map[p.category] || 0) + 1;
     }
     return map;
-  }, [items, subcategories]);
+  }, []);
 
   const filtered = useMemo(() => {
-    let list = items.slice();
-    if (selectedSub !== 'all') {
-      const subObj = subcategories.find((s) => s.id === selectedSub);
-      if (subObj && subObj.filter) {
-        list = list.filter(subObj.filter);
-      }
+    let list = CATALOG_THREE_CATEGORIES.slice();
+    if (selectedCategory !== 'all') {
+      list = list.filter((p) => p.category === selectedCategory);
     }
     if (search.trim()) {
       const q = search.toLowerCase();
@@ -52,29 +57,29 @@ export default function CategoryListingLayout({
       list.sort((a, b) => b.name.localeCompare(a.name));
     }
     return list;
-  }, [items, subcategories, selectedSub, search, sort]);
+  }, [selectedCategory, search, sort]);
 
   const handleSelect = (id) => {
-    setSelectedSub(id);
+    setSelectedCategory(id);
     setMobileFilterOpen(false);
   };
 
   const SidebarList = () => (
     <ul className="divide-y divide-choc-rich/10">
-      {subcategories.map((sub) => {
-        const active = selectedSub === sub.id;
+      {COMMON_CATEGORIES.map((cat) => {
+        const active = selectedCategory === cat.id;
         return (
-          <li key={sub.id}>
+          <li key={cat.id}>
             <button
               type="button"
-              onClick={() => handleSelect(sub.id)}
+              onClick={() => handleSelect(cat.id)}
               className={`w-full flex items-center justify-between px-3.5 py-3 text-[15px] rounded-sm transition-all duration-200 ${
                 active
                   ? 'bg-choc-dark text-choc-gold-light font-semibold shadow-xs'
                   : 'text-choc-dark hover:bg-choc-cream hover:text-choc-gold-dark'
               }`}
             >
-              <span>{sub.label}</span>
+              <span>{cat.label}</span>
               <span
                 className={`text-xs px-2 py-0.5 rounded-sm font-semibold ${
                   active
@@ -82,7 +87,7 @@ export default function CategoryListingLayout({
                     : 'bg-choc-cream text-choc-dark border border-choc-gold/40'
                 }`}
               >
-                {counts[sub.id] ?? 0}
+                {counts[cat.id] ?? 0}
               </span>
             </button>
           </li>
@@ -160,7 +165,7 @@ export default function CategoryListingLayout({
                 </div>
               </div>
 
-              <div key={selectedSub} className="category-switch-fade">
+              <div key={selectedCategory} className="category-switch-fade">
                 <ProductGrid items={filtered} columns={3} />
               </div>
             </div>
@@ -179,7 +184,7 @@ export default function CategoryListingLayout({
           <div className="relative z-10 w-72 max-w-[85vw] bg-choc-ivory h-full p-5 shadow-2xl flex flex-col">
             <div className="flex items-center justify-between pb-3 mb-4 border-b border-choc-rich/15">
               <h2 className="font-display text-lg font-semibold text-choc-dark">
-                Filter by Category
+                Filter Categories
               </h2>
               <button
                 type="button"
