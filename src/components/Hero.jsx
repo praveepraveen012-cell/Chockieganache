@@ -6,10 +6,10 @@ import { assetUrl } from '../utils/assetUrl';
 export default function Hero() {
   return (
     <section className="w-full bg-gradient-to-b from-choc-dark via-choc-cocoa to-choc-dark text-choc-cream overflow-hidden">
-      {/* Full-Width Video with Balanced Height */}
-      <div className="w-full hero-video-fade bg-choc-cocoa/40">
+      {/* Full-Width Video — Natural Aspect Ratio Height, Zero Cropping or Side Gaps */}
+      <div className="w-full hero-video-fade">
         <video
-          className="w-full max-h-[50vh] sm:max-h-[56vh] lg:max-h-[60vh] object-cover object-center block"
+          className="w-full h-auto block object-contain"
           autoPlay
           muted
           loop
