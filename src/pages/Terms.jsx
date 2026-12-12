@@ -7,7 +7,7 @@ export default function Terms() {
       <section className="bg-choc-dark text-choc-cream py-14 text-center border-b-2 border-choc-gold">
         <div className="max-w-3xl mx-auto px-4">
           <span className="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-light mb-2">Policies</span>
-          <h1 className="font-display text-4xl font-semibold text-choc-cream">Terms &amp; Delivery Policy</h1>
+          <h1 className="font-display text-4xl font-semibold text-choc-cream">Terms &amp; Conditions</h1>
         </div>
       </section>
 

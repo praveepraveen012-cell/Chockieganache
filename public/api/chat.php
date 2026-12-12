@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// Basic IP rate limiting (max 20 requests per 60 seconds)
+// Basic IP rate limiting (max 25 requests per 60 seconds)
 $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
 $rateFile = sys_get_temp_dir() . '/cg_chat_rate_' . md5($ip) . '.json';
 $now = time();
@@ -20,7 +20,7 @@ if (file_exists($rateFile)) {
 }
 $rateData['count']++;
 @file_put_contents($rateFile, json_encode($rateData));
-if ($rateData['count'] > 20) {
+if ($rateData['count'] > 25) {
     http_response_code(429);
     echo json_encode(['ok' => false, 'message' => 'Too many messages. Please wait a moment and try again.']);
     exit;
@@ -40,16 +40,6 @@ if ($message === '' || mb_strlen($message) > 1000) {
 $openAiKey = getenv('OPENAI_API_KEY') ?: ($_ENV['OPENAI_API_KEY'] ?? '');
 $geminiKey = getenv('GEMINI_API_KEY') ?: ($_ENV['GEMINI_API_KEY'] ?? '');
 
-if ($openAiKey === '' && $geminiKey === '') {
-    http_response_code(503);
-    echo json_encode([
-        'ok' => false,
-        'configured' => false,
-        'message' => 'AI assistant API is not configured on this server yet. Please configure OPENAI_API_KEY or GEMINI_API_KEY on the server, or message us on WhatsApp at +91-9035405857.'
-    ]);
-    exit;
-}
-
 $systemPrompt = <<<PROMPT
 You are Chockie Assistant, the friendly, helpful virtual shopping assistant for Chockie Ganache (Bangalore, India, established 2022).
 
@@ -60,15 +50,15 @@ VERIFIED WEBSITE & CATALOGUE FACTS:
   2. Chocolates (/chocolates): Classic Milk Chocolate, Classic Dark Chocolate, Classic White Chocolate, Assorted Chocolate Collection, Almond Crunch Chocolate, Blueberry Chocolate, Cranberry Chocolate, Dark Almond Crunch, Dark Nut Chocolate, Fruit & Nut Chocolate.
   3. Brownies (/brownies): Roasted Nut Chocolate Brownie, Assorted Brownie Gift Packs.
   4. Chocolate Fudges (/chocolates?sub=fudges): Almond Fudge, Walnut Fudge, Double Fudge, Classic Chocolate Fudge.
-- Ordering Workflow: Customers browse products, select variations/quantities, add items to their Shopping Cart, enter customer details (name, mobile, delivery/pickup preference, preferred date), and click "Proceed to WhatsApp Order" to send their enquiry directly to WhatsApp (+91-9035405857). Orders are confirmed only after the team responds.
-- Contact & Location (/contact): Balaji Layout, Tata Nagar Circle, Bangalore - 560094. Phone/WhatsApp: +91-9035405857. Emails: Info@chockieganache.com, chockieganachecg@gmail.com. Map and Get Directions are on the Contact Us page.
-- Delivery Policy (/terms): Orders process in 1–2 business days (after 3:00 PM processes next business day). Standard shipping 3–5 business days; Express 1–2 business days; Same-Day Delivery in Bangalore for orders before 12:00 PM. Insulated packaging used in warmer months.
+- Ordering Workflow: Customers browse products, select variations/quantities, add items to their Shopping Cart, enter customer details and delivery address, choose a delivery date, and proceed to WhatsApp (+91-9035405857) to send their order enquiry. Orders are confirmed only after the team responds.
+- Contact & Location (/contact): Balaji Layout, Tata Nagar Circle, Bangalore - 560094. Phone/WhatsApp: +91-9035405857. Emails: customercare@chockirganache.com, chockieganachecg@gmail.com. Map and Get Directions are on the Contact Us page.
+- Delivery Info: We offer delivery in Bangalore and standard shipping. Customers can confirm delivery availability in their area with our team.
 
 STRICT RULES:
-1. Answer greetings warmly and naturally (e.g., "Hi" -> warm greeting and ask if they'd like to explore chocolates, cakes, or brownies).
-2. Keep answers concise, friendly, and conversational. Maintain context from the conversation history.
-3. NEVER invent product prices, delivery charges, discounts, ingredients not listed, or stock availability.
-4. For custom cakes, pricing, or bulk orders, direct the customer to WhatsApp (+91-9035405857) or the Contact Us page.
+1. Answer greetings warmly and naturally (e.g., "Hi" -> "Hello! Welcome to Chockie Ganache! How can I make your day sweeter?").
+2. Keep answers concise, friendly, and conversational. Maintain context from conversation history.
+3. NEVER invent product prices, delivery charges, discounts, or stock availability.
+4. For custom cakes, pricing, or bulk orders, direct the customer to WhatsApp (+91-9035405857) or customercare@chockirganache.com.
 5. For unrelated topics outside Chockie Ganache, reply politely: "I'm here to help with Chockie Ganache products, orders and website information. Is there anything about our collections I can help you with?"
 PROMPT;
 
@@ -147,14 +137,39 @@ if ($openAiKey !== '') {
     }
 }
 
+// Grounded server-side conversational fallback when no external LLM key is configured
+if ($replyText === '' && $openAiKey === '' && $geminiKey === '') {
+    $q = mb_strtolower($message);
+    if (preg_match('/^(hi|hello|hey|good morning|good afternoon|good evening|hii+)\b/i', $q)) {
+        $replyText = 'Hello! Welcome to Chockie Ganache! How can I make your day sweeter?';
+    } elseif (str_contains($q, 'cake')) {
+        $replyText = 'Yes! We offer homemade celebration cakes including Classic Dark Chocolate Ganache Cake, Choco-Chip Chocolate Truffle Cake, White Forest Celebration Cake, Red Velvet Cream Cake, Square Chocolate Ganache Cake, and Pink Rosette Doll Cake. You can explore them in our Cakes section.';
+    } elseif (str_contains($q, 'chocolate') || str_contains($q, 'berry') || str_contains($q, 'almond')) {
+        $replyText = 'We craft homemade chocolates including Plain Milk, Dark, White, and Assorted Chocolates, Almond Crunch, Blueberry & Cranberry Chocolates, Dark Nut, Dark Almond Crunch, and Fruit & Nut Chocolates. You can browse them in our Chocolates section.';
+    } elseif (str_contains($q, 'brownie')) {
+        $replyText = 'We bake Roasted Nut Chocolate Brownies and Assorted Brownie Gift Packs. Visit our Brownies section to explore and add them to your cart.';
+    } elseif (str_contains($q, 'fudge')) {
+        $replyText = 'Our homemade Chocolate Fudges include Almond Fudge, Walnut Fudge, Double Fudge, and Classic Chocolate Fudge.';
+    } elseif (str_contains($q, 'deliver') || str_contains($q, 'bangalore') || str_contains($q, 'shipping')) {
+        $replyText = 'We offer delivery in Bangalore and standard shipping. Please contact our team on WhatsApp (+91-9035405857) or customercare@chockirganache.com for delivery availability in your area.';
+    } elseif (str_contains($q, 'order') || str_contains($q, 'cart') || str_contains($q, 'buy')) {
+        $replyText = 'You can explore our products, add your favourites to the cart, enter your delivery address and preferred date, and proceed to WhatsApp to confirm your order with our team.';
+    } elseif (str_contains($q, 'contact') || str_contains($q, 'address') || str_contains($q, 'location') || str_contains($q, 'email') || str_contains($q, 'phone')) {
+        $replyText = 'You can reach us at +91-9035405857 (Call/WhatsApp), email customercare@chockirganache.com, or visit us at Balaji Layout, Tata Nagar Circle, Bangalore - 560094. A map and directions are available on the Contact Us page.';
+    } elseif (str_contains($q, 'product') || str_contains($q, 'sell') || str_contains($q, 'menu')) {
+        $replyText = 'We offer delicious homemade chocolates, celebration cakes, brownies and chocolate fudges. What would you like to explore?';
+    } else {
+        $replyText = "I'm here to help with Chockie Ganache products, orders and website information. Is there anything about our collections I can help you with?";
+    }
+}
+
 if ($replyText === '') {
     http_response_code(502);
     echo json_encode([
         'ok' => false,
-        'configured' => true,
-        'message' => 'I am having trouble connecting right now. Please try again or chat with our team on WhatsApp at +91-9035405857.'
+        'message' => 'I am having trouble connecting right now. Please try again or reach us on WhatsApp at +91-9035405857.'
     ]);
     exit;
 }
 
-echo json_encode(['ok' => true, 'configured' => true, 'reply' => $replyText]);
+echo json_encode(['ok' => true, 'reply' => $replyText]);

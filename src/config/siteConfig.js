@@ -9,7 +9,7 @@ export const siteConfig = {
   whatsappNumber: '919035405857', // E.164 format without '+' for wa.me links
   phoneDisplay: '+91-9035405857',
   phoneHref: 'tel:9035405857',
-  emailPrimary: 'Info@chockieganache.com',
+  emailPrimary: 'customercare@chockirganache.com',
   emailSecondary: 'chockieganachecg@gmail.com',
   addressLine1: 'Balaji Layout, Tata Nagar Circle,',
   addressLine2: 'Bangalore - 560094',

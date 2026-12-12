@@ -40,6 +40,8 @@ export function CartProvider({ children }) {
         {
           id: product.id,
           name: product.name,
+          category: product.category,
+          categoryLabel: product.categoryLabel || product.category,
           price: product.price,
           unit: product.unit,
           variant: chosenVariant,

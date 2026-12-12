@@ -2,7 +2,7 @@
 header('Content-Type: application/json; charset=UTF-8');
 
 // Configurable recipient email
-$RECIPIENT_EMAIL = 'Info@chockieganache.com';
+$RECIPIENT_EMAIL = 'customercare@chockirganache.com';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);

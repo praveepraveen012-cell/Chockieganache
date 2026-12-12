@@ -110,17 +110,22 @@ describe('WhatsApp Order Generation, Address & Date Validation', () => {
       notes: 'Ring the bell'
     };
 
-    const msg = buildWhatsAppOrderMessage(items, customer);
-    expect(msg).toContain('Name: Praveen');
-    expect(msg).toContain('Mobile: 9876543210');
-    expect(msg).toContain('Order Type: Delivery');
+    const msg = buildWhatsAppOrderMessage(items, customer, 'CG-20261212-1234');
+    expect(msg).toContain('NEW ORDER ENQUIRY – CHOCKIE GANACHE');
+    expect(msg).toContain('Order Reference: CG-20261212-1234');
+    expect(msg).toContain('Customer Name: Praveen');
+    expect(msg).toContain('Mobile Number: 9876543210');
     expect(msg).toContain('Delivery Address: Flat 204, Tata Nagar Circle, Bangalore, Karnataka, PIN: 560094');
-    expect(msg).toContain('Delivery Date: 2026-12-20');
-    expect(msg).toContain('1. Blueberry Chocolate (100 g)');
+    expect(msg).toContain('Preferred Delivery Date: 2026-12-20');
+    expect(msg).toContain('Product Name: Blueberry Chocolate');
+    expect(msg).toContain('Category: Fruit & Berry Chocolates');
     expect(msg).toContain('Quantity: 2');
+    expect(msg).toContain('Selected Variant: 100 g');
+    expect(msg).toContain('Total Number of Items: 3');
+    expect(msg).toContain('Chockie Ganache Website');
     expect(msg).not.toMatch(/₹|Rs\.|Subtotal|TOTAL ESTIMATED/i);
 
-    const url = buildWhatsAppOrderUrl(items, customer);
+    const url = buildWhatsAppOrderUrl(items, customer, 'CG-20261212-1234');
     expect(url.startsWith('https://wa.me/919035405857?text=')).toBe(true);
     expect(decodeURIComponent(url.split('?text=')[1])).toBe(msg);
   });

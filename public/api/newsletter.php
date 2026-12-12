@@ -20,7 +20,7 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 }
 
 $safeEmail = str_replace(["\r", "\n"], '', $email);
-$to        = 'Info@chockieganache.com';
+$to        = 'customercare@chockirganache.com';
 $subject   = 'New Newsletter Subscriber - Chockie Ganache';
 $body      = "New subscriber email: $safeEmail\n";
 $headers   = "From: Chockie Ganache Website <noreply@chockieganache.com>\r\nContent-Type: text/plain; charset=UTF-8\r\n";

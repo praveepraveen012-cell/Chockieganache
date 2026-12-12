@@ -62,8 +62,12 @@ describe('Header, Hero, Pages & Footer', () => {
     );
   });
 
-  it('renders Footer with Powered by Grexotix linking only Grexotix to https://grexotix.com/', () => {
+  it('renders Footer with Terms & Conditions, updated customer care email, and Powered by Grexotix', () => {
     wrap(<Footer />);
+    const termsLink = screen.getByRole('link', { name: 'Terms & Conditions' });
+    expect(termsLink).toHaveAttribute('href', '/terms');
+    const emailLink = screen.getByRole('link', { name: 'customercare@chockirganache.com' });
+    expect(emailLink).toHaveAttribute('href', 'mailto:customercare@chockirganache.com');
     const grexLink = screen.getByRole('link', { name: 'Grexotix' });
     expect(grexLink).toHaveAttribute('href', 'https://grexotix.com/');
     expect(grexLink).toHaveAttribute('target', '_blank');
@@ -142,23 +146,34 @@ describe('Floating Chatbots', () => {
     expect(link.getAttribute('href')).toContain('https://wa.me/919035405857?text=');
   });
 
-  it('opens cream Chockie Assistant without preloaded questions, sends conversation history to AI backend, and handles unconfigured backend', async () => {
+  it('opens cream Chockie Assistant, handles Hi via static fallback, and supports Retry on API failure', async () => {
     const fetchMock = vi
       .spyOn(globalThis, 'fetch')
-      .mockResolvedValueOnce({
-        ok: true,
-        json: async () => ({
-          ok: true,
-          configured: true,
-          reply: 'Hello! Welcome to Chockie Ganache. Would you like to explore our chocolates, cakes or brownies?'
-        })
-      })
+      // 1. Simulate static Vite/GitHub host 404 -> uses grounded conversational engine
       .mockResolvedValueOnce({
         ok: false,
+        status: 404,
+        headers: { get: () => 'text/html' },
+        json: async () => null
+      })
+      // 2. Simulate genuine backend 500 failure -> shows Retry button
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 500,
+        headers: { get: () => 'application/json' },
         json: async () => ({
           ok: false,
-          configured: false,
-          message: 'AI assistant API is not configured on this server yet.'
+          message: 'Assistant service temporarily unavailable.'
+        })
+      })
+      // 3. Retry succeeds
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        headers: { get: () => 'application/json' },
+        json: async () => ({
+          ok: true,
+          reply: 'Yes! We offer homemade celebration cakes including Classic Dark Chocolate Ganache Cake.'
         })
       });
 
@@ -168,21 +183,29 @@ describe('Floating Chatbots', () => {
     expect(screen.getByText('Hello! Welcome to Chockie Ganache. How can I help you today?')).toBeInTheDocument();
     expect(screen.queryByText('What cakes are available?')).not.toBeInTheDocument();
 
+    // "Hi"
     fireEvent.change(screen.getByLabelText('Type your message'), { target: { value: 'Hi' } });
     fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
 
     await waitFor(() => {
-      expect(screen.getByText(/Would you like to explore our chocolates/i)).toBeInTheDocument();
+      expect(screen.getByText(/How can I make your day sweeter\?/i)).toBeInTheDocument();
     });
 
+    // API failure triggers Retry button
     fireEvent.change(screen.getByLabelText('Type your message'), { target: { value: 'Do you have cakes?' } });
     fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
 
     await waitFor(() => {
-      expect(screen.getByText(/AI assistant API is not configured/i)).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Retry/i })).toBeInTheDocument();
     });
 
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    // Click Retry
+    fireEvent.click(screen.getByRole('button', { name: /Retry/i }));
+    await waitFor(() => {
+      expect(screen.getByText(/Classic Dark Chocolate Ganache Cake/i)).toBeInTheDocument();
+    });
+
+    expect(fetchMock).toHaveBeenCalledTimes(3);
     fetchMock.mockRestore();
   });
 });

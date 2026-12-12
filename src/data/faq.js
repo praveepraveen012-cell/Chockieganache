@@ -45,7 +45,7 @@ export const faqKnowledgeBase = [
     id: 'contact',
     keywords: ['contact', 'phone', 'call', 'email', 'address', 'location', 'where', 'bangalore', 'office', 'bulk', 'gifting'],
     answer:
-      'You can reach Chockie Ganache at +91-9035405857 (Call/WhatsApp), email Info@chockieganache.com or chockieganachecg@gmail.com, or visit us at Balaji Layout, Tata Nagar Circle, Bangalore - 560094.',
+      'You can reach Chockie Ganache at +91-9035405857 (Call/WhatsApp), email customercare@chockirganache.com or chockieganachecg@gmail.com, or visit us at Balaji Layout, Tata Nagar Circle, Bangalore - 560094.',
     links: [{ label: 'Go to Contact Page', to: '/contact' }]
   },
   {

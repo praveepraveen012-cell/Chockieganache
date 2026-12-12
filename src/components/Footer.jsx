@@ -73,8 +73,8 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Stacked on mobile; aligned left/center with generous right clearance for floating AI icon */}
-        <div className="pt-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-[14px] sm:text-[15px] text-choc-cream/75 md:pr-24">
+        {/* Stacked on mobile; aligned left/center with generous right clearance for floating AI icon & tooltip */}
+        <div className="pt-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-[14px] sm:text-[15px] text-choc-cream/75 md:pr-44 lg:pr-52">
           <div>
             Copyright &copy; {new Date().getFullYear()} {siteConfig.brandName}. All Rights Reserved.
           </div>
@@ -84,7 +84,7 @@ export default function Footer() {
               Privacy Policy
             </Link>
             <Link to="/terms" className="hover:text-choc-gold-light transition-colors">
-              Terms &amp; Delivery Policy
+              Terms &amp; Conditions
             </Link>
           </div>
 
