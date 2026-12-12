@@ -7,11 +7,12 @@ const COMMON_CATEGORIES = [
   { id: 'all', label: 'All Products' },
   { id: 'cakes', label: 'Cakes' },
   { id: 'chocolates', label: 'Chocolates' },
-  { id: 'brownies', label: 'Brownies' }
+  { id: 'brownies', label: 'Brownies' },
+  { id: 'fudges', label: 'Chocolate Fudges' }
 ];
 
-const CATALOG_THREE_CATEGORIES = products.filter((p) =>
-  ['cakes', 'chocolates', 'brownies'].includes(p.category)
+const CATALOG_CATEGORIES = products.filter((p) =>
+  ['cakes', 'chocolates', 'brownies', 'fudges'].includes(p.category)
 );
 
 export default function CategoryListingLayout({
@@ -30,15 +31,15 @@ export default function CategoryListingLayout({
   }, [initialCategory]);
 
   const counts = useMemo(() => {
-    const map = { all: CATALOG_THREE_CATEGORIES.length, cakes: 0, chocolates: 0, brownies: 0 };
-    for (const p of CATALOG_THREE_CATEGORIES) {
+    const map = { all: CATALOG_CATEGORIES.length, cakes: 0, chocolates: 0, brownies: 0, fudges: 0 };
+    for (const p of CATALOG_CATEGORIES) {
       map[p.category] = (map[p.category] || 0) + 1;
     }
     return map;
   }, []);
 
   const filtered = useMemo(() => {
-    let list = CATALOG_THREE_CATEGORIES.slice();
+    let list = CATALOG_CATEGORIES.slice();
     if (selectedCategory !== 'all') {
       list = list.filter((p) => p.category === selectedCategory);
     }

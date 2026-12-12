@@ -76,29 +76,30 @@ describe('Common 4-Category Sidebar on Cakes, Chocolates & Brownies Pages', () =
     localStorage.clear();
   });
 
-  it('displays exact 4 categories in order and filters dynamically on Cakes, Chocolates, and Brownies pages', () => {
+  it('displays exact 5 categories in order and filters dynamically on Cakes, Chocolates, and Brownies pages', () => {
     const cakeCount = products.filter((p) => p.category === 'cakes').length;
     const chocCount = products.filter((p) => p.category === 'chocolates').length;
     const brownieCount = products.filter((p) => p.category === 'brownies').length;
-    const allThreeCount = cakeCount + chocCount + brownieCount;
+    const fudgeCount = products.filter((p) => p.category === 'fudges').length;
+    const allCount = cakeCount + chocCount + brownieCount + fudgeCount;
 
     // 1. Cakes page
     const { unmount } = wrap(<Cakes />);
     const sidebar = screen.getByRole('complementary', { name: 'Category Filter' });
     const labels = Array.from(sidebar.querySelectorAll('button span:first-child')).map((s) => s.textContent.trim());
-    expect(labels).toEqual(['All Products', 'Cakes', 'Chocolates', 'Brownies']);
+    expect(labels).toEqual(['All Products', 'Cakes', 'Chocolates', 'Brownies', 'Chocolate Fudges']);
     expect(
       screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${cakeCount} products`)
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /All Products/i }));
     expect(
-      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${allThreeCount} products`)
+      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${allCount} products`)
     ).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /^Brownies/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Chocolate Fudges/i }));
     expect(
-      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${brownieCount} products`)
+      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${fudgeCount} products`)
     ).toBeInTheDocument();
     unmount();
 
