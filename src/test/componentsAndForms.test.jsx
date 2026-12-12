@@ -83,12 +83,13 @@ describe('Category Sidebars on Cakes, Chocolates & Brownies Pages', () => {
       screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${totalCakes} products`)
     ).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /Cream & Berry Cakes/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Celebration/i }));
     expect(
-      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === 'Showing 2 products')
+      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === 'Showing 1 products')
     ).toBeInTheDocument();
     expect(screen.getByText('Red Velvet Cream Cake')).toBeInTheDocument();
 
+    fireEvent.click(screen.getByRole('button', { name: /All Products/i }));
     fireEvent.change(screen.getByLabelText('Search products'), { target: { value: 'White Forest' } });
     expect(
       screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === 'Showing 1 products')
@@ -104,7 +105,7 @@ describe('Category Sidebars on Cakes, Chocolates & Brownies Pages', () => {
 
   it('filters Brownies via left-side category sidebar', () => {
     wrap(<Brownies />);
-    fireEvent.click(screen.getByRole('button', { name: /Roasted Nut Brownies/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Freshly Baked/i }));
     expect(screen.getByText('Roasted Nut Chocolate Brownie')).toBeInTheDocument();
   });
 

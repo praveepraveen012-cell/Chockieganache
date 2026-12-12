@@ -4,16 +4,8 @@ import { products } from '../data/products';
 
 const BROWNIE_SUBCATEGORIES = [
   { id: 'all', label: 'All Products' },
-  {
-    id: 'nut-brownies',
-    label: 'Roasted Nut Brownies',
-    filter: (p) => p.id === 'brownie-roasted-nut'
-  },
-  {
-    id: 'gift-packs',
-    label: 'Assorted & Gift Packs',
-    filter: (p) => p.id === 'brownie-assorted-pack'
-  }
+  { id: 'freshly-baked', label: 'Freshly Baked', filter: (p) => p.tag === 'Freshly Baked' },
+  { id: 'gifting', label: 'Gifting', filter: (p) => p.tag === 'Gifting' }
 ];
 
 export default function Brownies() {

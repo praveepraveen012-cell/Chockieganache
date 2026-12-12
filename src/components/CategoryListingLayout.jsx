@@ -76,8 +76,10 @@ export default function CategoryListingLayout({
             >
               <span>{sub.label}</span>
               <span
-                className={`text-xs px-2 py-0.5 rounded-sm ${
-                  active ? 'bg-choc-gold text-choc-dark font-bold' : 'text-choc-muted'
+                className={`text-xs px-2 py-0.5 rounded-sm font-semibold ${
+                  active
+                    ? 'bg-choc-gold text-choc-dark font-bold'
+                    : 'bg-choc-cream text-choc-dark border border-choc-gold/40'
                 }`}
               >
                 {counts[sub.id] ?? 0}
@@ -129,7 +131,7 @@ export default function CategoryListingLayout({
                     className="lg:hidden inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-choc-dark text-choc-cream text-xs font-semibold uppercase tracking-wider"
                   >
                     <SlidersHorizontal className="w-4 h-4 text-choc-gold-light" />
-                    Filter
+                    Filter Categories
                   </button>
                   <span className="text-[14px] text-choc-muted">
                     Showing <strong className="text-choc-dark">{filtered.length}</strong> products

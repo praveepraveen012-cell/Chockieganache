@@ -4,21 +4,12 @@ import { products } from '../data/products';
 
 const CAKE_SUBCATEGORIES = [
   { id: 'all', label: 'All Products' },
-  {
-    id: 'chocolate-cakes',
-    label: 'Chocolate & Ganache Cakes',
-    filter: (p) => ['cake-dark-ganache', 'cake-chocochip-truffle', 'cake-square-ganache'].includes(p.id)
-  },
-  {
-    id: 'cream-fruit',
-    label: 'Cream & Berry Cakes',
-    filter: (p) => ['cake-white-forest', 'cake-red-velvet'].includes(p.id)
-  },
-  {
-    id: 'custom-theme',
-    label: 'Custom Theme Cakes',
-    filter: (p) => p.id === 'cake-pink-doll'
-  }
+  { id: 'signature', label: 'Signature', filter: (p) => p.tag === 'Signature' },
+  { id: 'bestseller', label: 'Bestseller', filter: (p) => p.tag === 'Bestseller' },
+  { id: 'classic', label: 'Classic', filter: (p) => p.tag === 'Classic' },
+  { id: 'celebration', label: 'Celebration', filter: (p) => p.tag === 'Celebration' },
+  { id: 'party-special', label: 'Party Special', filter: (p) => p.tag === 'Party Special' },
+  { id: 'custom-theme', label: 'Custom Theme', filter: (p) => p.tag === 'Custom Theme' }
 ];
 
 export default function Cakes() {
